@@ -10,7 +10,7 @@ export default function Donate() {
       <PageHead title="Donate" intro="Help us expand community sports, support youth talent and promote unity and positive leadership." />
       <section className="section">
         <div className="wrap two">
-          <div>
+          <div className="card donate-panel">
             <h2>Give by M-Pesa</h2>
             <ol className="plain">
               <li>Open M-Pesa and choose Lipa na M-Pesa, then Paybill.</li>
@@ -21,7 +21,7 @@ export default function Donate() {
             {site.bank && <p><strong>Bank transfer:</strong> {site.bank}</p>}
             <p>Please confirm payment details with us before sending a large contribution.</p>
           </div>
-          <div>
+          <div className="card donate-panel">
             <h2>What your gift supports</h2>
             <ul className="plain"><li>Quality equipment and kits for teams</li><li>Young talent in football and the arts</li><li>Scholarship and mentorship support</li><li>Community sports development and health awareness</li></ul>
             <h2>Sponsor the 2026 league</h2>

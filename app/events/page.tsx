@@ -10,9 +10,11 @@ export default function Events() {
       <PageHead title="Events and results" intro="The Mtwapa Premier League 2026, fifth edition." />
       <section className="section">
         <div className="wrap">
-          <h2>League calendar</h2>
-          <p>The 2026 league began in mid-March and runs through to mid-December, with matches played at weekends across eight fields.</p>
-          <ul className="values">{fields.map((f) => (<li key={f}>{f}</li>))}</ul>
+          <article className="card events-calendar">
+            <h2>League calendar</h2>
+            <p>The 2026 league began in mid-March and runs through to mid-December, with matches played at weekends across eight fields.</p>
+            <ul className="values">{fields.map((f) => (<li key={f}>{f}</li>))}</ul>
+          </article>
           <h2>Latest match report</h2>
           {results.map((day) => (
             <div key={day.label} className="table-wrap">

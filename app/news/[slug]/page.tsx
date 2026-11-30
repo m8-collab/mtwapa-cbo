@@ -21,7 +21,7 @@ export default async function Post({ params }: Props) {
   return (
     <>
       <PageHead title={n.title} intro={n.date} />
-      <section className="section"><div className="wrap">{n.body.map((t, i) => (<p key={i}>{t}</p>))}<Link href="/news" className="more">&larr; All news</Link></div></section>
+      <section className="section"><article className="wrap article-body">{n.body.map((t, i) => (<p key={i}>{t}</p>))}<Link href="/news" className="more">&larr; All news</Link></article></section>
     </>
   );
 }

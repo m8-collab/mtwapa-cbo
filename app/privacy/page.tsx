@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
+import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = { title: "Privacy and terms" };
 
 export default function Privacy() {
   return (
     <>
-      <section className="page-head"><div className="wrap"><h1>Privacy and terms</h1><p>Last updated November 2026.</p></div></section>
+      <PageHead title="Privacy and terms" intro="Last updated November 2026." />
       <section className="section">
         <div className="wrap">
           <h2>Privacy</h2>

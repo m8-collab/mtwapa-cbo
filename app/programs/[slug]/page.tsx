@@ -25,7 +25,7 @@ export default async function Program({ params }: Props) {
       <PageHead title={p.title} intro={p.short} />
       <section className="section">
         <div className="wrap two">
-          <div>
+          <div className="card program-overview">
             <h2>Overview</h2>
             <p>{p.intro}</p>
             <h2>What this includes</h2>

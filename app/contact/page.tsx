@@ -11,7 +11,7 @@ export default function Contact() {
       <PageHead title="Contact us" intro="We reply within two working days." />
       <section className="section">
         <div className="wrap two">
-          <div>
+          <div className="card contact-panel">
             <h2>Get in touch</h2>
             <ul className="plain">
               <li>Location: {site.location}</li>
@@ -21,7 +21,7 @@ export default function Contact() {
               <li>Facebook: {site.facebookUrl ? <a href={site.facebookUrl}>{site.facebookName}</a> : site.facebookName}</li>
             </ul>
           </div>
-          <div><h2>Send us a message</h2><ContactForm /></div>
+          <div className="card contact-panel"><h2>Send us a message</h2><ContactForm /></div>
         </div>
       </section>
     </>
