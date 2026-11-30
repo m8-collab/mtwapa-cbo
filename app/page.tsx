@@ -56,8 +56,11 @@ export default function Home() {
 
       <section className="section">
         <div className="wrap">
-          <h2>Gallery</h2>
-          <div className="photos">{gallery.slice(0, 6).map((g) => (<figure key={g.src}><Photo src={g.src} alt={g.alt} w={330} h={200} /><figcaption>{g.caption}</figcaption></figure>))}</div>
+          <h2>Our success in pictures</h2>
+          <p>From packed match grounds to league champions, these moments capture the talent, teamwork and community behind Mtwapa Premier CBO.</p>
+          <div className="home-photo-strip" role="region" aria-label="Scroll through Mtwapa Premier CBO achievements" tabIndex={0}>
+            {gallery.map((g) => (<figure key={g.src}><Photo src={g.src} alt={g.alt} w={420} h={260} /><figcaption>{g.caption}</figcaption></figure>))}
+          </div>
           <Link href="/gallery" className="more">See all photos &rarr;</Link>
         </div>
       </section>
