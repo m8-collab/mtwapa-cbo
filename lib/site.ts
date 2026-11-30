@@ -118,6 +118,13 @@ export const news = [
 ];
 
 export const gallery = [
+  { src: "/images/408A0008.jpg", alt: "Community event hosted by Mtwapa Premier CBO", caption: "Community event" },
+  { src: "/images/408A0063.jpg", alt: "Mtwapa Premier CBO community and event photograph", caption: "Community photograph" },
+  { src: "/images/408A0116.jpg", alt: "Mtwapa Premier CBO community and event photograph", caption: "Community photograph" },
+  { src: "/images/408A0193.jpg", alt: "Mtwapa Premier CBO community and event photograph", caption: "Community photograph" },
+  { src: "/images/408A0531.jpg", alt: "Mtwapa Premier CBO community and event photograph", caption: "Community photograph" },
+  { src: "/images/408A0563.jpg", alt: "Mtwapa Premier CBO community and event photograph", caption: "Community photograph" },
+  { src: "/images/408A0585.jpg", alt: "Mtwapa Premier CBO community and event photograph", caption: "Community photograph" },
   { src: "/images/stadium.jpg", alt: "Crowds watching a Mtwapa Premier match from the stands", caption: "Crowds at the league grounds" },
   { src: "/images/mtepeni.jpg", alt: "Mtepeni United team photo, 2026 league", caption: "Mtepeni United, 2026" },
   { src: "/images/sports.jpg", alt: "Mtwapa Premier league players lined up before a match", caption: "Players before kick-off" },
