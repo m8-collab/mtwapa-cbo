@@ -22,11 +22,11 @@ export const waLink = (msg: string) => `https://wa.me/${site.whatsapp}?text=${en
 export type Program = { slug: string; title: string; tag: string; short: string; intro: string; activities: string[]; image?: string; alt?: string; icon?: "film" | "work" };
 
 export const programs: Program[] = [
-  { slug: "youth-empowerment", title: "Youth Empowerment Programme", tag: "Youth empowerment", image: "/images/youth.jpg", alt: "Young players and officials at a Mtwapa Premier match",
+  { slug: "youth-empowerment", title: "Youth Empowerment Programme", tag: "Youth empowerment", image: "/images/408A0585.jpg", alt: "Mtwapa Premier CBO members serving at a community event",
     short: "Leadership, mentorship, life skills and community action that help young people shape their future.",
     intro: "We prepare young people to lead. Alongside training and mentorship we run campaigns that reduce crime and drug abuse and bring the community together.",
     activities: ["Leadership training", "Career mentorship", "Digital and financial literacy", "Anti-drug abuse campaigns", "Community dialogue and conflict resolution", "Clean-ups, tree planting and health awareness", "Volunteerism"] },
-  { slug: "scholarship", title: "Scholarship", tag: "Scholarships", image: "/images/scholarship.jpg", alt: "Travelers Beach FC, 2024 league champions",
+  { slug: "scholarship", title: "Scholarship", tag: "Scholarships", image: "/images/408A0531.jpg", alt: "Young community members and organizers at a Mtwapa Premier CBO event",
     short: "Helping learners access scholarship opportunities, mentorship and guidance for their education.",
     intro: "Our Education Support Programme mentors learners, provides career guidance and connects young people to scholarship opportunities so they can pursue their goals.",
     activities: ["Scholarship linkage opportunities", "School mentorship", "Career guidance", "Academic motivation talks", "Planned scholarships for talented players"] },
