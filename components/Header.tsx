@@ -1,12 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
-
-const links = [
-  { href: "/about", label: "About" },
-  { href: "/programs", label: "Programs" },
-  { href: "/get-involved", label: "Get involved" },
-  { href: "/contact", label: "Contact" },
-];
+import { site, programs } from "@/lib/site";
 
 export default function Header() {
   return (
@@ -14,9 +7,17 @@ export default function Header() {
       <div className="wrap header-row">
         <Link href="/" className="brand">{site.name}</Link>
         <nav aria-label="Main">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href}>{l.label}</Link>
-          ))}
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
+          <div className="has-sub">
+            <Link href="/programs">What we do</Link>
+            <ul className="sub">{programs.map((p) => (<li key={p.slug}><Link href={`/programs/${p.slug}`}>{p.title}</Link></li>))}</ul>
+          </div>
+          <Link href="/events">Events</Link>
+          <Link href="/news">News</Link>
+          <Link href="/gallery">Gallery</Link>
+          <Link href="/contact">Contact</Link>
+          <Link href="/donate" className="btn nav-btn">Donate</Link>
         </nav>
       </div>
     </header>

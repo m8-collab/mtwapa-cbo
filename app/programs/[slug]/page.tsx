@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { programs, editions, fields, sponsorship, site, waLink } from "@/lib/site";
+import PageHead from "@/components/PageHead";
+import Photo from "@/components/Photo";
+import Icon from "@/components/Icon";
+
+export const dynamicParams = false;
+export function generateStaticParams() { return programs.map((p) => ({ slug: p.slug })); }
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = programs.find((x) => x.slug === slug);
+  return { title: p?.title ?? "Program", description: p?.short };
+}
+
+export default async function Program({ params }: Props) {
+  const { slug } = await params;
+  const p = programs.find((x) => x.slug === slug);
+  if (!p) notFound();
+  return (
+    <>
+      <PageHead title={p.title} intro={p.short} />
+      <section className="section">
+        <div className="wrap two">
+          <div>
+            <h2>Overview</h2>
+            <p>{p.intro}</p>
+            <h2>What this includes</h2>
+            <ul className="plain">{p.activities.map((a) => (<li key={a}>{a}</li>))}</ul>
+          </div>
+          {p.image ? <Photo className="side-photo" src={p.image} alt={p.alt ?? ""} w={400} h={240} /> : <div className="side-photo ph" role="img" aria-label="Photo coming soon"><Icon kind={p.icon} size={96} /></div>}
+        </div>
+      </section>
+
+      {p.slug === "sports" && (
+        <section className="section tint">
+          <div className="wrap">
+            <h2>Mtwapa Premier League</h2>
+            <p>From a single ground in 2022 to a multi-venue competition in 2026.</p>
+            <ol className="timeline">{editions.map((e) => (<li key={e.year}><strong>{e.year} <span>{e.name}</span></strong><p><b>{e.champion}</b>. {e.note}</p></li>))}</ol>
+            <h3>2026 match grounds</h3>
+            <ul className="values">{fields.map((f) => (<li key={f}>{f}</li>))}</ul>
+            <Link href="/events" className="more">Latest results and calendar &rarr;</Link>
+          </div>
+        </section>
+      )}
+
+      {p.slug === "advertising" && (
+        <section className="section tint">
+          <div className="wrap">
+            <h2>Sponsorship opportunities for 2026</h2>
+            <ul className="plain">{sponsorship.map((s) => (<li key={s.item}><strong>{s.item}.</strong> {s.detail}</li>))}</ul>
+            <p>For banners, kit branding and other partnership options, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          </div>
+        </section>
+      )}
+
+      <section className="give">
+        <div className="wrap">
+          <h2>Get involved with {p.title.toLowerCase()}</h2>
+          <p>Volunteer, partner with us or support this work.</p>
+          <div className="btns">
+            <a className="btn" href={waLink(`Hello, I would like to know more about ${p.title} at ${site.name}`)}>Message us on WhatsApp</a>
+            <Link href="/donate" className="btn ghost">Donate</Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

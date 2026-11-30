@@ -1,4 +1,7 @@
 /** @type {import('next').NextConfig} */
+const isPages = process.env.GITHUB_PAGES === "true";
+const basePath = process.env.BASE_PATH || "";
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -9,8 +12,9 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
-  async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
-  },
+  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_SITE_URL: process.env.SITE_URL || "http://localhost:3000" },
+  ...(isPages
+    ? { output: "export", basePath, trailingSlash: true, images: { unoptimized: true } }
+    : { async headers() { return [{ source: "/(.*)", headers: securityHeaders }]; } }),
 };
 export default nextConfig;

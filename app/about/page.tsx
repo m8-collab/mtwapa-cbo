@@ -1,24 +1,38 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { site, vision, mission, values, objectives, beneficiaries, partnersWelcome, impact, futurePlans } from "@/lib/site";
+import PageHead from "@/components/PageHead";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About us", description: "Who we are, our vision, mission, values and leadership." };
+
+const List = ({ items }: { items: string[] }) => (<ul className="plain">{items.map((i) => (<li key={i}>{i}</li>))}</ul>);
 
 export default function About() {
   return (
     <>
-      <section className="page-head"><div className="wrap"><h1>About us</h1><p>{site.tagline}.</p></div></section>
+      <PageHead title="About us" intro={`${site.name}: ${site.tagline}.`} />
       <section className="section">
         <div className="wrap">
           <h2>Who we are</h2>
-          <p>{site.name} is a youth-led, non-profit community-based organization in {site.location}. Our work grew out of community football and now reaches into education, the arts and enterprise. We are guided by an elected executive committee led by our chairman, Mr. Ali Nassir.</p>
-          <h2>Our mission</h2>
-          <p>To identify, nurture and promote football and other youth talents, and to empower young people through mentorship, education, leadership and life skills.</p>
-          <h2>What we believe</h2>
-          <ul className="plain">
-            <li>Integrity, teamwork and accountability in all we do.</li>
-            <li>Sport is a tool for discipline, inclusion and peace.</li>
-            <li>Boys and girls should have an equal place on the field.</li>
-          </ul>
+          <p>{site.name} is a registered, non-profit, youth-led community-based organization headquartered in {site.location}. We began as a group of young people committed to nurturing football talent and empowering youth through sport and community development. Registration has strengthened our governance and helped us widen our partnerships.</p>
+          <p>We see sport as a powerful tool for discipline, leadership, education, inclusion and economic empowerment.</p>
+          <div className="two"><div><h2>Our vision</h2><p>{vision}</p></div><div><h2>Our mission</h2><p>{mission}</p></div></div>
+          <h2>Core values</h2>
+          <ul className="values">{values.map((v) => (<li key={v}>{v}</li>))}</ul>
+          <h2>Our objectives</h2>
+          <List items={objectives} />
+          <div className="two">
+            <div><h2>Who we serve</h2><List items={beneficiaries} /></div>
+            <div><h2>Where we work</h2><p>We operate in Mtwapa and across Kilifi County, and we want to expand to neighbouring counties through partnerships.</p></div>
+          </div>
+          <h2>Leadership</h2>
+          <p>We are guided by dedicated community leaders and an elected executive committee responsible for strategy, governance and running our programs.</p>
+          <p><strong>Chairman:</strong> Mr. Ali Nassir</p>
+          <div className="two">
+            <div><h2>Our impact</h2><List items={impact} /></div>
+            <div><h2>Future plans</h2><List items={futurePlans} /></div>
+          </div>
+          <h2>Partners we welcome</h2>
+          <ul className="tags">{partnersWelcome.map((p) => (<li key={p}>{p}</li>))}</ul>
         </div>
       </section>
     </>
