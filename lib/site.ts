@@ -1,8 +1,8 @@
 // Edit this file to change content. Every page reads from it.
 export const site = {
   name: "Mtwapa Premier CBO",
-  tagline: "Reaching Talents Aspirations",
-  description: "Mtwapa Premier CBO is a youth-led community organization in Mtwapa, Kilifi County, using football, the arts, scholarships and enterprise to empower young people.",
+  tagline: "Empowering Youth, Strengthening Community",
+  description: "Mtwapa Premier CBO is a youth-led community organization in Mtwapa, Kilifi County, creating opportunities through education, mentorship, creative arts, sports, enterprise and community development.",
   email: "mtwapapremiercbo@gmail.com",
   phones: ["+254 799 669040", "+254 722 370130", "+254 711 413416"],
   whatsapp: "254799669040",
@@ -22,57 +22,57 @@ export const waLink = (msg: string) => `https://wa.me/${site.whatsapp}?text=${en
 export type Program = { slug: string; title: string; tag: string; short: string; intro: string; activities: string[]; image?: string; alt?: string; icon?: "film" | "work" };
 
 export const programs: Program[] = [
-  { slug: "sports", title: "Sports", tag: "Sports", image: "/images/sports.jpg", alt: "Mtwapa Premier league players lined up before a match",
-    short: "Football is where we began: the Mtwapa Premier League, coaching and talent scouting for boys and girls.",
-    intro: "Sport is our tool for discipline, leadership and unity. Our Football Development Programme trains young players, scouts new talent and runs the Mtwapa Premier League, one of the most vibrant grassroots competitions on the Kenyan Coast.",
-    activities: ["Youth football training", "Talent scouting", "Football coaching clinics", "Player development and team management", "Tournaments and the Mtwapa Premier League", "Participation of both boys and girls, with women's football planned"] },
-  { slug: "film-and-arts", title: "Film and Arts", tag: "Film and arts", icon: "film",
-    short: "A stage beyond the pitch: film, music, drama and creative work by young people.",
-    intro: "Not every talent is found on the field. We create space for young people in Mtwapa to tell their own stories and show their creativity, and to document the life of the league and the community.",
-    activities: ["Short films and documentaries on community life", "Match-day photography and video", "Music, dance and drama performances", "Creative workshops with local artists", "Showcases at league and community events"] },
-  { slug: "advertising", title: "Company Advertisement", tag: "Advertising", image: "/images/advertising.jpg", alt: "Players and officials holding a sponsor banner at a league match",
-    short: "Put your brand in front of thousands of fans every weekend while backing local youth.",
-    intro: "Our matches draw large crowds at grounds across Mtwapa and Kilifi. Companies that partner with us gain visibility with real community audiences and directly support youth talent.",
-    activities: ["Banner and signage at match grounds", "Jersey and kit branding", "League and tournament sponsorship", "Brand activations at community events", "Recognition across our website and social media"] },
-  { slug: "scholarship", title: "Scholarship", tag: "Scholarships", image: "/images/scholarship.jpg", alt: "Travelers Beach FC, 2024 league champions",
-    short: "Linking talented learners and players to scholarships so school and sport grow together.",
-    intro: "We encourage education through sport. Our Education Support Programme mentors learners in school and connects promising young people to scholarship opportunities.",
-    activities: ["Scholarship linkage opportunities", "School mentorship", "Career guidance", "Academic motivation talks", "Planned scholarships for talented players"] },
   { slug: "youth-empowerment", title: "Youth Empowerment Programme", tag: "Youth empowerment", image: "/images/youth.jpg", alt: "Young players and officials at a Mtwapa Premier match",
-    short: "Leadership, mentorship and life skills, plus peace and community action.",
+    short: "Leadership, mentorship, life skills and community action that help young people shape their future.",
     intro: "We prepare young people to lead. Alongside training and mentorship we run campaigns that reduce crime and drug abuse and bring the community together.",
     activities: ["Leadership training", "Career mentorship", "Digital and financial literacy", "Anti-drug abuse campaigns", "Community dialogue and conflict resolution", "Clean-ups, tree planting and health awareness", "Volunteerism"] },
+  { slug: "scholarship", title: "Scholarship", tag: "Scholarships", image: "/images/scholarship.jpg", alt: "Travelers Beach FC, 2024 league champions",
+    short: "Helping learners access scholarship opportunities, mentorship and guidance for their education.",
+    intro: "Our Education Support Programme mentors learners, provides career guidance and connects young people to scholarship opportunities so they can pursue their goals.",
+    activities: ["Scholarship linkage opportunities", "School mentorship", "Career guidance", "Academic motivation talks", "Planned scholarships for talented players"] },
   { slug: "economic-empowerment", title: "Economic Empowerment Programme", tag: "Enterprise", icon: "work",
     short: "Skills and start-up support that help young people earn a living.",
     intro: "Unemployment is one of the biggest challenges facing young people. We build practical skills and link youth to enterprise and work opportunities.",
     activities: ["Entrepreneurship skills", "Vocational training", "Financial literacy", "Youth enterprise initiatives", "Employment and linkage opportunities"] },
+  { slug: "film-and-arts", title: "Film and Arts", tag: "Film and arts", icon: "film",
+    short: "Creative opportunities in film, music, drama and other arts.",
+    intro: "We create space for young people in Mtwapa to tell their own stories and develop their creativity through film, music, drama and community arts.",
+    activities: ["Short films and documentaries on community life", "Match-day photography and video", "Music, dance and drama performances", "Creative workshops with local artists", "Showcases at league and community events"] },
+  { slug: "sports", title: "Sports", tag: "Sports", image: "/images/sports.jpg", alt: "Mtwapa Premier league players lined up before a match",
+    short: "Football and other sporting activities that build talent, discipline and teamwork.",
+    intro: "Sport is one of our tools for discipline, leadership and unity. Our Football Development Programme trains young players, scouts new talent and runs the Mtwapa Premier League, one of the most vibrant grassroots competitions on the Kenyan Coast.",
+    activities: ["Youth football training", "Talent scouting", "Football coaching clinics", "Player development and team management", "Tournaments and the Mtwapa Premier League", "Participation of both boys and girls, with women's football planned"] },
+  { slug: "advertising", title: "Company Advertisement", tag: "Advertising", image: "/images/advertising.jpg", alt: "Players and officials holding a sponsor banner at a league match",
+    short: "Partner with us to connect your brand with local communities while investing in young people.",
+    intro: "Our matches and community events bring people together across Mtwapa and Kilifi. Partners gain visibility with local audiences while directly supporting opportunities for young people.",
+    activities: ["Banner and signage at match grounds", "Jersey and kit branding", "League and tournament sponsorship", "Brand activations at community events", "Recognition across our website and social media"] },
 ];
 
-export const vision = "To become a leading community organization that transforms lives by nurturing football talent and empowering youth to become responsible, productive and successful citizens.";
-export const mission = "To identify, nurture, develop and promote football and other youth talents while empowering young people through mentorship, education, leadership, life skills and community development initiatives.";
+export const vision = "A thriving, inclusive community where young people are empowered to reach their potential and contribute positively to society.";
+export const mission = "To empower young people and strengthen the community through mentorship, education, leadership, life skills, creative arts, enterprise and sports, including football.";
 export const values = ["Integrity", "Teamwork", "Accountability", "Inclusivity", "Professionalism", "Discipline", "Respect", "Innovation", "Community Service", "Excellence"];
 export const objectives = [
-  "Identify and nurture football talent among children and youth",
-  "Promote sports as a tool for social and economic development",
   "Mentor young people on leadership, discipline and positive living",
-  "Reduce youth involvement in crime, drug abuse and other social vices",
+  "Empower youth through entrepreneurship, vocational training and life skills",
   "Encourage education through sports",
-  "Organize football tournaments and community sporting events",
+  "Reduce youth involvement in crime, drug abuse and other social vices",
+  "Promote peace, unity and social cohesion in the community",
   "Build partnerships with government, NGOs, businesses and development partners",
   "Promote gender equality by encouraging both boys and girls to play",
-  "Empower youth through entrepreneurship, vocational training and life skills",
-  "Promote peace, unity and social cohesion in the community",
+  "Promote sports as a tool for social and economic development",
+  "Identify and nurture football talent among children and youth",
+  "Organize football tournaments and community sporting events",
 ];
-export const beneficiaries = ["Children and youth", "Football players", "Schools", "Community sports clubs", "Vulnerable families", "Women and girls interested in sports", "Community volunteers"];
+export const beneficiaries = ["Children and youth", "Schools", "Vulnerable families", "Women and girls interested in sports", "Community volunteers", "Football players", "Community sports clubs"];
 export const partnersWelcome = ["National Government", "County Government of Kilifi", "Schools", "Football academies", "Sports organizations", "NGOs", "Faith-based organizations", "Corporate institutions", "Development partners", "Individual supporters"];
-export const impact = ["Engaged youth in structured football activities", "Promoted discipline and positive behaviour", "Identified and mentored emerging talent", "Created opportunities for youth to take part in community development", "Strengthened social cohesion through sport", "Inspired hope and self-reliance among young people"];
-export const futurePlans = ["Establish a modern football academy", "Develop a community sports ground", "Train certified football coaches and referees", "Create scholarship opportunities for talented players", "Introduce women's football programmes", "Develop youth enterprise and employment initiatives", "Build partnerships with national and international sports organizations"];
+export const impact = ["Created opportunities for youth to take part in community development", "Inspired hope and self-reliance among young people", "Strengthened social cohesion through sport", "Promoted discipline and positive behaviour", "Engaged youth in structured football activities", "Identified and mentored emerging talent"];
+export const futurePlans = ["Develop youth enterprise and employment initiatives", "Create scholarship opportunities for talented players", "Build partnerships with national and international sports organizations", "Establish a modern football academy", "Develop a community sports ground", "Train certified football coaches and referees", "Introduce women's football programmes"];
 
 export const stats = [
-  { n: "6", l: "Program areas" },
-  { n: "5", l: "League editions by 2026" },
-  { n: "8", l: "Match grounds in 2026" },
-  { n: "18+", l: "Teams since 2023" },
+  { n: String(programs.length), l: "Program areas" },
+  { n: String(beneficiaries.length), l: "Community groups served" },
+  { n: String(objectives.length), l: "Community objectives" },
+  { n: "2022", l: "Serving Mtwapa since" },
 ];
 
 export const editions = [

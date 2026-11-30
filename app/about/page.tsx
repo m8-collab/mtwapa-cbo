@@ -13,8 +13,8 @@ export default function About() {
       <section className="section">
         <div className="wrap">
           <h2>Who we are</h2>
-          <p>{site.name} is a registered, non-profit, youth-led community-based organization headquartered in {site.location}. We began as a group of young people committed to nurturing football talent and empowering youth through sport and community development. Registration has strengthened our governance and helped us widen our partnerships.</p>
-          <p>We see sport as a powerful tool for discipline, leadership, education, inclusion and economic empowerment.</p>
+          <p>{site.name} is a registered, non-profit, youth-led community-based organization headquartered in {site.location}. Our purpose is to empower young people and strengthen the community through education, mentorship, creative arts, enterprise, community action and sports. Football is one of our programs and one way we bring young people together; it sits alongside our other areas of work.</p>
+          <p>We use different approaches to respond to community needs, helping young people build skills, confidence and opportunities to contribute.</p>
           <div className="two"><div><h2>Our vision</h2><p>{vision}</p></div><div><h2>Our mission</h2><p>{mission}</p></div></div>
           <h2>Core values</h2>
           <ul className="values">{values.map((v) => (<li key={v}>{v}</li>))}</ul>

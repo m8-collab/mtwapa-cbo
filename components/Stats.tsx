@@ -2,7 +2,7 @@ import { stats } from "@/lib/site";
 
 export default function Stats() {
   return (
-    <section className="stats" aria-label="League at a glance">
+    <section className="stats" aria-label="Our work at a glance">
       <div className="wrap">
         <dl>
           {stats.map((s) => (

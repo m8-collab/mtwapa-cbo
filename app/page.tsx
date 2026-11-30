@@ -11,18 +11,18 @@ export default function Home() {
         <div className="wrap home-hero">
           <div className="home-hero-copy">
             <p className="eyebrow">{site.tagline}</p>
-            <h1>Reaching talents. <em>Building</em> futures in Mtwapa.</h1>
-            <p>{site.name} uses football, the arts, scholarships and enterprise to give young people in Mtwapa, Kilifi County the skills and the platform to succeed.</p>
+            <h1>Empowering young people. <em>Strengthening</em> our community.</h1>
+            <p>{site.name} creates opportunities in Mtwapa through mentorship, education, creative arts, sports and enterprise. We help young people build skills, develop their talents and contribute to community life.</p>
             <div className="btns">
               <Link href="/get-involved" className="btn">Get involved</Link>
               <Link href="/about" className="btn ghost">Discover our work</Link>
             </div>
           </div>
           <div className="home-hero-media">
-            <Photo className="home-hero-photo" src="/images/stadium.jpg" alt="The community gathered at a Mtwapa Premier League match" w={900} h={640} />
+            <Photo className="home-hero-photo" src="/images/408A0008.jpg" alt="Community event hosted by Mtwapa Premier CBO" w={900} h={640} />
             <div className="home-hero-caption">
-              <span>Community powered since 2022</span>
-              <strong>More than a league. A platform for young people.</strong>
+              <span>Youth-led. Community-rooted.</span>
+              <strong>Opening opportunities in Mtwapa, together.</strong>
             </div>
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function Home() {
         <div className="wrap">
           <p className="eyebrow">Community impact</p>
           <h2>Transforming lives through opportunity</h2>
-          <p>From the football field to the classroom and the community, we help young people discover their strengths and build a brighter future.</p>
+          <p>We support young people to learn, create, lead and build livelihoods while contributing to a stronger, more inclusive community.</p>
         </div>
       </section>
       <Stats />
@@ -40,13 +40,13 @@ export default function Home() {
       <section className="section home-intro">
         <div className="wrap home-intro-grid">
           <div className="home-about-media">
-            <Photo className="home-about-photo" src="/images/youth.jpg" alt="Mtwapa Premier players and community members together at a league event" w={700} h={500} />
+            <Photo className="home-about-photo" src="/images/408A0063.jpg" alt="Mtwapa Premier CBO community and event photograph" w={700} h={500} />
             <span className="home-about-label">Rooted in Mtwapa</span>
           </div>
           <div className="home-about-copy">
             <p className="eyebrow">About Mtwapa Premier CBO</p>
-            <h2>Local talent deserves room to grow.</h2>
-            <p>We are a youth-led community organization creating opportunities through sport, education, creativity and enterprise. Our programs help young people build skills, find their voice and contribute to a stronger community.</p>
+            <h2>Many paths to a stronger future.</h2>
+            <p>We are a youth-led community organization creating opportunities through education, mentorship, creative arts, enterprise, community action and sport. Football is one way we engage young people—not our only focus.</p>
             <Link href="/about" className="more">Get to know us &rarr;</Link>
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function Home() {
           <div className="home-section-heading">
             <p className="eyebrow">Program components</p>
             <h2>Programs built around young people</h2>
-            <p>Six connected areas of work help young people develop their talents and thrive on and off the field.</p>
+            <p>Our programs help young people learn, create, lead and build livelihoods through a range of opportunities.</p>
           </div>
           <div className="grid">{programs.map((p) => (<ProgramCard key={p.slug} p={p} />))}</div>
         </div>
@@ -85,7 +85,7 @@ export default function Home() {
           <div className="home-section-heading">
             <p className="eyebrow">Life in our community</p>
             <h2>Our success in pictures</h2>
-            <p>From packed match grounds to league champions, these moments capture the talent, teamwork and community behind Mtwapa Premier CBO.</p>
+            <p>These moments show young people and community members learning, creating, playing and working together.</p>
           </div>
           <div className="home-photo-scroller" role="region" aria-label="Recent community photos" tabIndex={0}>
             {gallery.slice(0, 8).map((g) => (
@@ -115,7 +115,7 @@ export default function Home() {
         <div className="wrap">
           <p className="eyebrow">Empowering young people in Mtwapa</p>
           <h2>Be part of the change</h2>
-          <p>Volunteer, register your team, sponsor a match or give by M-Pesa. Every contribution helps young talent grow.</p>
+          <p>Volunteer, mentor a young person, support a program, partner with us or give by M-Pesa. Every contribution helps our community thrive.</p>
           <div className="btns"><Link href="/get-involved" className="btn">Get involved</Link><Link href="/donate" className="btn ghost">Donate</Link></div>
         </div>
       </section>

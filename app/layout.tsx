@@ -10,7 +10,7 @@ const body = Public_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl + "/"),
-  title: { default: `${site.name}: football, youth and opportunity in Mtwapa`, template: `%s | ${site.name}` },
+  title: { default: `${site.name}: youth empowerment and community development in Mtwapa`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description, images: [{ url: `${siteUrl}/images/og.jpg`, width: 1200, height: 630 }] },
