@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, programs, vision, mission, gallery, news } from "@/lib/site";
+import { site, programs, vision, mission, news } from "@/lib/site";
 import Stats from "@/components/Stats";
 import ProgramCard from "@/components/ProgramCard";
 import Photo from "@/components/Photo";
@@ -19,7 +19,7 @@ export default function Home() {
             </div>
           </div>
           <div className="home-hero-media">
-            <Photo className="home-hero-photo" src="/images/408A0008.jpg" alt="Community event hosted by Mtwapa Premier CBO" w={900} h={640} />
+            <Photo className="home-hero-photo" src="/images/WhatsApp Image 2026-12-01 at 12.14.12 AM (2).jpeg" alt="Mtwapa Premier CBO leaders at a youth empowerment event" w={900} h={640} />
             <div className="home-hero-caption">
               <span>Youth-led. Community-rooted.</span>
               <strong>Opening opportunities in Mtwapa, together.</strong>
@@ -80,24 +80,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section home-gallery">
+      <section className="section home-pillars">
         <div className="wrap">
           <div className="home-section-heading">
-            <p className="eyebrow">Life in our community</p>
-            <h2>Our success in pictures</h2>
-            <p>These moments show young people and community members learning, creating, playing and working together.</p>
+            <p className="eyebrow">What we stand for</p>
+            <h2>Our six pillars</h2>
+            <p>Explore the six areas through which we empower young people and strengthen our community.</p>
           </div>
-          <div className="home-photo-scroller" role="region" aria-label="Recent community photos" tabIndex={0}>
-            {gallery.slice(0, 8).map((g) => (
-              <figure className="home-photo-card" key={g.src}>
-                <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${g.src}`} target="_blank" rel="noreferrer" aria-label={`Open photo: ${g.caption}`}>
-                  <Photo src={g.src} alt={g.alt} w={420} h={420} />
-                </a>
-                <figcaption>{g.caption}</figcaption>
-              </figure>
-            ))}
+          <div className="home-pillar-scroller" role="region" aria-label="Six CBO pillars. Scroll horizontally to explore." tabIndex={0}>
+            {programs.map((p) => <ProgramCard key={p.slug} p={p} />)}
           </div>
-          <Link href="/gallery" className="more">Explore the gallery &rarr;</Link>
+          <p className="home-pillar-hint">Swipe or scroll sideways to explore all six pillars.</p>
         </div>
       </section>
 

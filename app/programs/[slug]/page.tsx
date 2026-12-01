@@ -43,7 +43,10 @@ export default async function Program({ params }: Props) {
             <ol className="timeline">{editions.map((e) => (<li key={e.year}><strong>{e.year} <span>{e.name}</span></strong><p><b>{e.champion}</b>. {e.note}</p></li>))}</ol>
             <h3>2026 match grounds</h3>
             <ul className="values">{fields.map((f) => (<li key={f}>{f}</li>))}</ul>
-            <Link href="/events" className="more">Latest results and calendar &rarr;</Link>
+            <div className="btns">
+              <Link href="/events" className="btn ghost">Latest results and calendar</Link>
+              <a href={site.leagueUrl} target="_blank" rel="noopener noreferrer" className="btn">Visit the Premier League website</a>
+            </div>
           </div>
         </section>
       )}

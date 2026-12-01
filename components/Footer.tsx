@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { site, programs } from "@/lib/site";
+import Photo from "@/components/Photo";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap foot-grid">
         <div>
+          <Photo className="footer-logo" src="/images/cbo-logo.jpeg" alt="" w={64} h={64} />
           <h2>{site.name}</h2>
           <p>{site.tagline}. A youth-led community organization in {site.location}.</p>
           <p>{site.facebookUrl ? <a href={site.facebookUrl}>Facebook: {site.facebookName}</a> : <>Facebook: {site.facebookName}</>}</p>
