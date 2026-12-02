@@ -42,7 +42,7 @@ export const programs: Program[] = [
   { slug: "sports", title: "Sports", tag: "Sports", image: "/images/WhatsApp Image 2026-12-01 at 12.14.12 AM.jpeg", alt: "Mtwapa Premier CBO member speaking beside a projected programme",
     short: "Football and other sporting activities that build talent, discipline and teamwork.",
     intro: "Sport is one of our tools for discipline, leadership and unity. Our Football Development Programme trains young players, scouts new talent and runs the Mtwapa Premier League, one of the most vibrant grassroots competitions on the Kenyan Coast.",
-    activities: ["Youth football training", "Talent scouting", "Football coaching clinics", "Player development and team management", "Tournaments and the Mtwapa Premier League", "Participation of both boys and girls, with women's football planned"] },
+    activities: ["Senior League - 18+", "Junior League - U17/U14", "Ladies League", "Beach Soccer Tournaments", "7-a-side Turf Tournaments"] },
   { slug: "advertising", title: "Company Advertisement", tag: "Advertising", image: "/images/WhatsApp Image 2026-12-01 at 12.14.12 AM (2).jpeg", alt: "Mtwapa Premier CBO leaders at a youth empowerment event",
     short: "Partner with us to connect your brand with local communities while investing in young people.",
     intro: "Our matches and community events bring people together across Mtwapa and Kilifi. Partners gain visibility with local audiences while directly supporting opportunities for young people.",
