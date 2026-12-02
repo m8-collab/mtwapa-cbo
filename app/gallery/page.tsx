@@ -4,6 +4,7 @@ import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
 
 export const metadata: Metadata = { title: "Gallery", description: "Photos from the Mtwapa Premier League and our community programs." };
+export const dynamic = "force-dynamic";
 
 export default async function Gallery() {
   const gallery = await getGalleryPhotos();

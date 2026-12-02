@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPublishedNews, getPublishedNewsPost } from "@/lib/cms";
+import { getPublishedNewsPost } from "@/lib/cms";
 import PageHead from "@/components/PageHead";
 
-export const dynamicParams = false;
-export async function generateStaticParams() { return (await getPublishedNews()).map((n) => ({ slug: n.slug })); }
+export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

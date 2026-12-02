@@ -1,5 +1,5 @@
 import { news as fallbackNews, gallery as fallbackGallery } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 export type CmsNews = {
   id?: string;
@@ -20,26 +20,35 @@ export type CmsGallery = {
   cloudinary_public_id?: string | null;
 };
 
-export async function getPublishedNews(): Promise<CmsNews[]> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return fallbackNews;
+function createPublicClient() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) return null;
+  return createSupabaseClient(url, key, { auth: { persistSession: false } });
+}
 
-  const supabase = await createClient();
+export async function getPublishedNews(): Promise<CmsNews[]> {
+  const supabase = createPublicClient();
+  if (!supabase) return fallbackNews;
+
   const { data, error } = await supabase
     .from("news_posts")
     .select("id,slug,title,excerpt,date,body,image_url,published")
     .eq("published", true)
     .order("published_at", { ascending: false });
 
-  if (error || !data?.length) return fallbackNews;
-  return data;
+  if (error) throw new Error(`Could not load news: ${error.message}`);
+  const posts = data ?? [];
+  const currentSlugs = new Set(posts.map((post) => post.slug));
+  return [...posts, ...fallbackNews.filter((post) => !currentSlugs.has(post.slug))];
 }
 
 export async function getPublishedNewsPost(slug: string): Promise<CmsNews | null> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) {
+  const supabase = createPublicClient();
+  if (!supabase) {
     return fallbackNews.find((item) => item.slug === slug) ?? null;
   }
 
-  const supabase = await createClient();
   const { data, error } = await supabase
     .from("news_posts")
     .select("id,slug,title,excerpt,date,body,image_url,published")
@@ -47,20 +56,20 @@ export async function getPublishedNewsPost(slug: string): Promise<CmsNews | null
     .eq("published", true)
     .maybeSingle();
 
-  if (error) return fallbackNews.find((item) => item.slug === slug) ?? null;
+  if (error) throw new Error(`Could not load news post: ${error.message}`);
   return data ?? fallbackNews.find((item) => item.slug === slug) ?? null;
 }
 
 export async function getGalleryPhotos(): Promise<CmsGallery[]> {
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return fallbackGallery;
+  const supabase = createPublicClient();
+  if (!supabase) return fallbackGallery;
 
-  const supabase = await createClient();
   const { data, error } = await supabase
     .from("gallery_photos")
     .select("id,src,alt,caption,cloudinary_public_id")
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
 
-  if (error || !data?.length) return fallbackGallery;
-  return data;
+  if (error) throw new Error(`Could not load gallery: ${error.message}`);
+  return [...fallbackGallery, ...(data ?? [])];
 }

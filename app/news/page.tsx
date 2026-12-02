@@ -4,6 +4,7 @@ import { getPublishedNews } from "@/lib/cms";
 import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = { title: "News", description: "News and updates from Mtwapa Premier CBO." };
+export const dynamic = "force-dynamic";
 
 export default async function News() {
   const news = await getPublishedNews();
