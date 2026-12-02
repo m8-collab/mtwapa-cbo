@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { news } from "@/lib/site";
+import { getPublishedNews } from "@/lib/cms";
 import PageHead from "@/components/PageHead";
 
 export const metadata: Metadata = { title: "News", description: "News and updates from Mtwapa Premier CBO." };
 
-export default function News() {
+export default async function News() {
+  const news = await getPublishedNews();
   return (
     <>
       <PageHead title="News" intro="Updates from the league and our programs." />

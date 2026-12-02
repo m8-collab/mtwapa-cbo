@@ -1,0 +1,76 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+export default function GalleryUploader() {
+  const [caption, setCaption] = useState("");
+  const [alt, setAlt] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const router = useRouter();
+
+  async function upload(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    const form = event.currentTarget;
+    const fileInput = form.elements.namedItem("photo") as HTMLInputElement;
+    const file = fileInput.files?.[0];
+    if (!file || !caption.trim()) {
+      setError("Choose a photo and enter a caption.");
+      setBusy(false);
+      return;
+    }
+
+    try {
+      const signatureResponse = await fetch("/api/cloudinary/signature", { method: "POST" });
+      if (!signatureResponse.ok) throw new Error("Could not authorize image upload.");
+      const signature = await signatureResponse.json();
+
+      const uploadData = new FormData();
+      uploadData.append("file", file);
+      uploadData.append("timestamp", String(signature.timestamp));
+      uploadData.append("folder", signature.folder);
+      uploadData.append("api_key", signature.apiKey);
+      uploadData.append("signature", signature.signature);
+
+      const uploadResponse = await fetch(
+        `https://api.cloudinary.com/v1_1/${signature.cloudName}/image/upload`,
+        { method: "POST", body: uploadData },
+      );
+      if (!uploadResponse.ok) throw new Error("Cloudinary rejected the image upload.");
+      const uploaded = await uploadResponse.json();
+
+      const saveResponse = await fetch("/api/admin/gallery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          src: uploaded.secure_url,
+          alt: alt.trim() || caption.trim(),
+          caption: caption.trim(),
+          publicId: uploaded.public_id,
+        }),
+      });
+      if (!saveResponse.ok) throw new Error("The image uploaded but could not be saved.");
+      setCaption("");
+      setAlt("");
+      form.reset();
+      router.refresh();
+    } catch (uploadError) {
+      setError(uploadError instanceof Error ? uploadError.message : "Upload failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="form" onSubmit={upload}>
+      <div className="field"><label htmlFor="photo">Photo</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required /></div>
+      <div className="field"><label htmlFor="caption">Caption</label><input id="caption" value={caption} onChange={(event) => setCaption(event.target.value)} required /></div>
+      <div className="field"><label htmlFor="alt">Accessible description</label><input id="alt" value={alt} onChange={(event) => setAlt(event.target.value)} /></div>
+      {error && <p className="err">{error}</p>}
+      <button className="btn" type="submit" disabled={busy}>{busy ? "Uploading..." : "Upload photo"}</button>
+    </form>
+  );
+}
