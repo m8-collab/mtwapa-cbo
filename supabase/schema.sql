@@ -68,3 +68,6 @@ on public.gallery_photos for all
 to authenticated
 using (exists (select 1 from public.admin_profiles where id = auth.uid()))
 with check (exists (select 1 from public.admin_profiles where id = auth.uid()));
+grant select on public.news_posts, public.gallery_photos to anon, authenticated;
+grant insert, update, delete on public.news_posts, public.gallery_photos to authenticated;
+grant select on public.admin_profiles to authenticated;
