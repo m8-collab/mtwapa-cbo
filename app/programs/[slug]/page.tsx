@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { programs, editions, fields, sponsorship, site, waLink } from "@/lib/site";
+import { programs, editions, fields, sponsorship, site, waLink, juniorLeaguePhotos } from "@/lib/site";
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
 import Icon from "@/components/Icon";
@@ -51,12 +51,39 @@ export default async function Program({ params }: Props) {
         </section>
       )}
 
+      {p.slug === "sports" && (
+        <section className="section">
+          <div className="wrap">
+            <h2>Junior League U17/U14</h2>
+            <p>Young players and coaches from our junior football community.</p>
+            <div className="photos">
+              {juniorLeaguePhotos.map((photo) => (
+                <figure key={photo.src}>
+                  <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${photo.src}`} target="_blank" rel="noreferrer" aria-label="Open junior league photo">
+                    <Photo src={photo.src} alt={photo.alt} w={480} h={300} />
+                  </a>
+                  <figcaption>Junior League U17/U14</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {p.slug === "advertising" && (
         <section className="section tint">
           <div className="wrap">
             <h2>Sponsorship opportunities for 2026</h2>
             <ul className="plain">{sponsorship.map((s) => (<li key={s.item}><strong>{s.item}.</strong> {s.detail}</li>))}</ul>
             <p>For banners, kit branding and other partnership options, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+            <h3>Featured community advertisement</h3>
+            <Photo
+              className="advertisement-poster"
+              src="/images/pillars/advertising/WhatsApp Image 2026-12-02 at 3.51.40 PM.jpeg"
+              alt="Ufuo Entertainment feature and Mtwapa Secondary School admissions advertisement"
+              w={720}
+              h={1080}
+            />
           </div>
         </section>
       )}

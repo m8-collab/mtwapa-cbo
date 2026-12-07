@@ -49,6 +49,25 @@ export const programs: Program[] = [
     activities: ["Banner and signage at match grounds", "Jersey and kit branding", "League and tournament sponsorship", "Brand activations at community events", "Recognition across our website and social media"] },
 ];
 
+export const juniorLeaguePhotos = [
+  "WhatsApp Image 2026-12-02 at 1.15.53 PM.jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.53 PM (1).jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.54 PM.jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.54 PM (1).jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.54 PM (2).jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.55 PM.jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.55 PM (1).jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.55 PM (2).jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.56 PM.jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.56 PM (1).jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.56 PM (2).jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.57 PM.jpeg",
+  "WhatsApp Image 2026-12-02 at 1.15.57 PM (1).jpeg",
+].map((filename) => ({
+  src: `/images/pillars/sports/junior-league-u17-u14/${filename}`,
+  alt: "Junior league football players and coaches gathered at the field",
+}));
+
 export const vision = "A thriving, inclusive community where young people are empowered to reach their potential and contribute positively to society.";
 export const mission = "To empower young people and strengthen the community through mentorship, education, leadership, life skills, creative arts, enterprise and sports, including football.";
 export const values = ["Integrity", "Teamwork", "Accountability", "Inclusivity", "Professionalism", "Discipline", "Respect", "Innovation", "Community Service", "Excellence"];
