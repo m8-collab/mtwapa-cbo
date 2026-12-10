@@ -11,7 +11,6 @@ function NavigationLinks({ label }: { label: string }) {
         <ul className="sub">{programs.map((p) => (<li key={p.slug}><Link href={`/programs/${p.slug}`}>{p.title}</Link></li>))}</ul>
       </div>
       <Link href="/events">Events</Link>
-      <a href={site.leagueUrl} target="_blank" rel="noopener noreferrer">Premier League</a>
       <Link href="/news">News</Link>
       <Link href="/gallery">Gallery</Link>
       <Link href="/contact">Contact</Link>
