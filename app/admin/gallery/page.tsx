@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import GalleryUploader from "@/components/GalleryUploader";
+import { sportsAlbumLabel } from "@/lib/sports";
 
-type Photo = { id: string; src: string; alt: string; caption: string; cloudinary_public_id: string | null };
+type Photo = { id: string; src: string; alt: string; caption: string; category: string; cloudinary_public_id: string | null };
 
 export default function AdminGallery() {
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -30,6 +31,7 @@ export default function AdminGallery() {
   return (
     <section>
       <h2>Upload photo</h2>
+      <p>Choose an album to file the photo in its own folder. Sports photos will appear in that album on the Gallery page.</p>
       <GalleryUploader />
       <h2 style={{ marginTop: "3rem" }}>Gallery photos</h2>
       {error && <p className="err">{error}</p>}
@@ -38,6 +40,7 @@ export default function AdminGallery() {
           {photos.map((photo) => (
             <figure key={photo.id}>
               <img src={photo.src} alt={photo.alt} />
+              <p>{sportsAlbumLabel(photo.category || "community")}</p>
               <figcaption>{photo.caption}</figcaption>
               <button className="btn ghost" style={{ margin: "0 1rem 1rem" }} type="button" onClick={() => remove(photo)}>Delete</button>
             </figure>

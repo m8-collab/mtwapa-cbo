@@ -2,10 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { sportsAlbums } from "@/lib/sports";
 
 export default function GalleryUploader() {
   const [caption, setCaption] = useState("");
   const [alt, setAlt] = useState("");
+  const [category, setCategory] = useState("community");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
@@ -24,7 +26,11 @@ export default function GalleryUploader() {
     }
 
     try {
-      const signatureResponse = await fetch("/api/cloudinary/signature", { method: "POST" });
+      const signatureResponse = await fetch("/api/cloudinary/signature", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ category }),
+      });
       if (!signatureResponse.ok) throw new Error("Could not authorize image upload.");
       const signature = await signatureResponse.json();
 
@@ -55,6 +61,7 @@ export default function GalleryUploader() {
       if (!saveResponse.ok) throw new Error("The image uploaded but could not be saved.");
       setCaption("");
       setAlt("");
+      setCategory("community");
       form.reset();
       router.refresh();
     } catch (uploadError) {
@@ -67,6 +74,13 @@ export default function GalleryUploader() {
   return (
     <form className="form" onSubmit={upload}>
       <div className="field"><label htmlFor="photo">Photo</label><input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required /></div>
+      <div className="field">
+        <label htmlFor="category">Photo album</label>
+        <select id="category" value={category} onChange={(event) => setCategory(event.target.value)}>
+          <option value="community">Community gallery</option>
+          {sportsAlbums.map((album) => <option key={album.id} value={album.id}>{album.label}</option>)}
+        </select>
+      </div>
       <div className="field"><label htmlFor="caption">Caption</label><input id="caption" value={caption} onChange={(event) => setCaption(event.target.value)} required /></div>
       <div className="field"><label htmlFor="alt">Accessible description</label><input id="alt" value={alt} onChange={(event) => setAlt(event.target.value)} /></div>
       {error && <p className="err">{error}</p>}

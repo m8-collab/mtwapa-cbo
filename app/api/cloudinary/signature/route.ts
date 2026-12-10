@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
 import { createClient } from "@/lib/supabase/server";
+import { isSportsAlbumId } from "@/lib/sports";
 
-export async function POST() {
+export async function POST(request: Request) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -14,6 +15,12 @@ export async function POST() {
     .maybeSingle();
   if (!profile) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
+  const body = await request.json();
+  const category = typeof body.category === "string" ? body.category : "community";
+  if (category !== "community" && !isSportsAlbumId(category)) {
+    return NextResponse.json({ error: "Invalid photo album" }, { status: 400 });
+  }
+
   cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
@@ -21,7 +28,9 @@ export async function POST() {
   });
 
   const timestamp = Math.round(Date.now() / 1000);
-  const folder = "mtwapa-cbo/gallery";
+  const folder = category === "community"
+    ? "mtwapa-cbo/gallery"
+    : `mtwapa-cbo/gallery/sports/${category}`;
   const signature = cloudinary.utils.api_sign_request(
     { timestamp, folder },
     process.env.CLOUDINARY_API_SECRET!,

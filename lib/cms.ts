@@ -1,4 +1,5 @@
 import { news as fallbackNews, gallery as fallbackGallery } from "@/lib/site";
+import { sportsAlbumIdFromPublicId } from "@/lib/sports";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 
 export type CmsNews = {
@@ -17,6 +18,7 @@ export type CmsGallery = {
   src: string;
   alt: string;
   caption: string;
+  category?: string;
   cloudinary_public_id?: string | null;
 };
 
@@ -71,5 +73,11 @@ export async function getGalleryPhotos(): Promise<CmsGallery[]> {
     .order("created_at", { ascending: false });
 
   if (error) throw new Error(`Could not load gallery: ${error.message}`);
-  return [...fallbackGallery, ...(data ?? [])];
+  return [
+    ...fallbackGallery,
+    ...(data ?? []).map((photo) => ({
+      ...photo,
+      category: sportsAlbumIdFromPublicId(photo.cloudinary_public_id) ?? "community",
+    })),
+  ];
 }

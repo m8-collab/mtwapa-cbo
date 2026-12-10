@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
 import { createClient } from "@/lib/supabase/server";
+import { sportsAlbumIdFromPublicId } from "@/lib/sports";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -23,7 +24,10 @@ export async function GET() {
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-  return NextResponse.json(data ?? []);
+  return NextResponse.json((data ?? []).map((photo) => ({
+    ...photo,
+    category: sportsAlbumIdFromPublicId(photo.cloudinary_public_id) ?? "community",
+  })));
 }
 
 export async function POST(request: Request) {

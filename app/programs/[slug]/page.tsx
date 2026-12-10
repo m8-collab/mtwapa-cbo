@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { programs, editions, fields, sponsorship, site, waLink, juniorLeaguePhotos } from "@/lib/site";
+import { programs, editions, fields, sponsorship, site, waLink } from "@/lib/site";
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
 import Icon from "@/components/Icon";
@@ -39,7 +39,7 @@ export default async function Program({ params }: Props) {
         <section className="section tint">
           <div className="wrap">
             <h2>Mtwapa Premier League</h2>
-            <p>From a single ground in 2022 to a multi-venue competition in 2026.</p>
+            <p>The senior league for players aged 18 and over is called the Mtwapa Premier League. It has grown from a single ground in 2022 to a multi-venue competition in 2026.</p>
             <ol className="timeline">{editions.map((e) => (<li key={e.year}><strong>{e.year} <span>{e.name}</span></strong><p><b>{e.champion}</b>. {e.note}</p></li>))}</ol>
             <h3>2026 match grounds</h3>
             <ul className="values">{fields.map((f) => (<li key={f}>{f}</li>))}</ul>
@@ -54,17 +54,11 @@ export default async function Program({ params }: Props) {
       {p.slug === "sports" && (
         <section className="section">
           <div className="wrap">
-            <h2>Junior League U17/U14</h2>
-            <p>Young players and coaches from our junior football community.</p>
-            <div className="photos">
-              {juniorLeaguePhotos.map((photo) => (
-                <figure key={photo.src}>
-                  <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${photo.src}`} target="_blank" rel="noreferrer" aria-label="Open junior league photo">
-                    <Photo src={photo.src} alt={photo.alt} w={480} h={300} />
-                  </a>
-                  <figcaption>Junior League U17/U14</figcaption>
-                </figure>
-              ))}
+            <h2>Sports photo albums</h2>
+            <p>Browse photos from the Mtwapa Premier League, Junior League U17/U14, Ladies League, beach soccer and 7-a-side turf tournaments.</p>
+            <div className="btns">
+              <Link href="/gallery#sports-albums" className="btn">Browse sports albums</Link>
+              <Link href="/admin/gallery" className="btn ghost">Upload sports photos</Link>
             </div>
           </div>
         </section>
