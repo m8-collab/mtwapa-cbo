@@ -7,3 +7,5 @@ out
 *.log
 *.zip
 next-env.d.ts
+mtwapa cbo/
+.tsupgrader/
