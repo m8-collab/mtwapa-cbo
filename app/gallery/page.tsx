@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getGalleryPhotos, getGalleryVideos } from "@/lib/cms";
-import { sportsAlbums } from "@/lib/sports";
 import { juniorLeaguePhotos } from "@/lib/site";
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
+import SportsCategoryRail from "@/components/SportsCategoryRail";
 
 export const metadata: Metadata = { title: "Gallery", description: "Photos from the Mtwapa Premier League and our community programs." };
 export const dynamic = "force-dynamic";
@@ -17,7 +17,6 @@ export default async function Gallery() {
       : []),
     ...gallery.filter((photo) => photo.category === category),
   ];
-  const sportsVideos = (category: string) => videos.filter((video) => video.category === category);
 
   return (
     <>
@@ -25,51 +24,16 @@ export default async function Gallery() {
       <section className="section">
         <div className="wrap">
           <section id="sports-albums" aria-labelledby="sports-albums-heading">
-            <h2 id="sports-albums-heading">Sports photo albums</h2>
-            <p>Each album has its own photo folder. Swipe or scroll sideways within an album to view its photos.</p>
-            <div className="sports-albums">
-              {sportsAlbums.map((album) => {
-                const photos = sportsPhotos(album.id);
-                return (
-                  <section className="sports-album" key={album.id} aria-labelledby={`${album.id}-heading`}>
-                    <div className="sports-album-heading">
-                      <div>
-                        <h3 id={`${album.id}-heading`}>{album.title}</h3>
-                        <p>{album.description}</p>
-                      </div>
-                      <span>{album.label}</span>
-                    </div>
-                    {photos.length || sportsVideos(album.id).length ? (
-                      <div className="sports-photo-rail" role="region" aria-label={`${album.title} media`} tabIndex={0}>
-                        {photos.map((photo) => {
-                          const photoUrl = /^https?:\/\//i.test(photo.src)
-                            ? photo.src
-                            : `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${photo.src}`;
-                          return (
-                            <figure className="sports-photo-card" key={`${album.id}-${photo.src}`}>
-                              <a href={photoUrl} target="_blank" rel="noreferrer" aria-label={`Open photo: ${photo.caption}`}>
-                                <Photo src={photo.src} alt={photo.alt} w={420} h={260} />
-                              </a>
-                              <figcaption>{photo.caption}</figcaption>
-                            </figure>
-                          );
-                        })}
-                        {sportsVideos(album.id).map((video) => (
-                          <figure className="sports-photo-card" key={video.id}>
-                            <video src={video.src} aria-label={video.alt} controls preload="metadata" playsInline />
-                            <figcaption>{video.caption}</figcaption>
-                          </figure>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="sports-empty">No photos in this album yet. An authorized site admin can add them from the Gallery admin page.</p>
-                    )}
-                  </section>
-                );
-              })}
-            </div>
+            <h2 id="sports-albums-heading">Explore sports categories</h2>
+            <p>Scroll through the categories and open one to explore its details, photos and videos.</p>
+            <SportsCategoryRail
+              getCover={(album) => {
+                const cover = sportsPhotos(album.id)[0];
+                return cover ? { src: cover.src, alt: cover.alt } : undefined;
+              }}
+            />
             <details className="sports-upload-guide">
-              <summary>How to upload sports photos</summary>
+              <summary>How to upload sports photos and videos</summary>
               <ol>
                 <li>Sign in with an authorized admin account and open <Link href="/admin/gallery">Manage gallery</Link>.</li>
                 <li>Select the photo or video and choose its sports album.</li>

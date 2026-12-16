@@ -5,6 +5,7 @@ import { programs, editions, fields, sponsorship, site, waLink } from "@/lib/sit
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
 import Icon from "@/components/Icon";
+import SportsCategoryRail from "@/components/SportsCategoryRail";
 
 export const dynamicParams = false;
 export function generateStaticParams() { return programs.map((p) => ({ slug: p.slug })); }
@@ -54,11 +55,12 @@ export default async function Program({ params }: Props) {
       {p.slug === "sports" && (
         <section className="section">
           <div className="wrap">
-            <h2>Sports photo albums</h2>
-            <p>Browse photos from the Mtwapa Premier League, Junior League U17/U14, Ladies League, beach soccer and 7-a-side turf tournaments.</p>
+            <h2>Explore our sports categories</h2>
+            <p>Each category has its own details, photos and videos. Scroll sideways to find the one you want.</p>
+            <SportsCategoryRail />
             <div className="btns">
-              <Link href="/gallery#sports-albums" className="btn">Browse sports albums</Link>
-              <Link href="/admin/gallery" className="btn ghost">Upload sports photos</Link>
+              <Link href="/gallery#sports-albums" className="btn ghost">View all gallery media</Link>
+              <Link href="/admin/gallery" className="btn ghost">Upload sports media</Link>
             </div>
           </div>
         </section>
