@@ -85,7 +85,7 @@ nav a:hover{color:var(--blue)}
 .stats dd{order:1;margin:0;font-family:var(--font-display),sans-serif;font-size:2.6rem;font-weight:800;color:var(--sea);line-height:1}
 .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0}
 .photos figure{margin:0;padding-bottom:.9rem;background:var(--white);border:1px solid #d5e3e1;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(16,36,43,.06)}
-.photos img{display:block;width:100%;height:220px;object-fit:cover}
+.photos img,.photos video{display:block;width:100%;height:220px;object-fit:cover;background:#10242b}
 .photos a{display:block}
 .photos figcaption{font-size:.9rem;color:#4c6670;margin:.7rem 1rem 0}
 .sports-albums{display:grid;gap:1.25rem;margin:1.5rem 0 2rem}
@@ -98,7 +98,7 @@ nav a:hover{color:var(--blue)}
 .sports-photo-rail:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .sports-photo-card{flex:0 0 min(78vw,320px);min-width:0;margin:0;padding-bottom:.75rem;background:var(--white);border:1px solid #d5e3e1;border-radius:10px;overflow:hidden;scroll-snap-align:start}
 .sports-photo-card a{display:block}
-.sports-photo-card img{display:block;width:100%;height:210px;object-fit:cover}
+.sports-photo-card img,.sports-photo-card video{display:block;width:100%;height:210px;object-fit:cover;background:#10242b}
 .sports-photo-card figcaption{margin:.65rem .85rem 0;font-size:.9rem;color:#4c6670}
 .sports-empty{margin:1rem 0 0;padding:.85rem 1rem;background:var(--mist);border-radius:8px}
 .sports-upload-guide{margin:1.5rem 0;padding:1rem 1.15rem;border:1px solid #d5e3e1;border-radius:10px;background:var(--white)}

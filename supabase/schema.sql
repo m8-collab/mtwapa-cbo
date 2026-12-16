@@ -28,6 +28,36 @@ create table if not exists public.gallery_photos (
   created_at timestamptz not null default now()
 );
 
+create table if not exists public.gallery_videos (
+  id uuid primary key default gen_random_uuid(),
+  src text not null,
+  alt text not null default '',
+  caption text not null,
+  storage_path text not null unique,
+  category text not null default 'community'
+    check (category in (
+      'community',
+      'senior-league-18-plus',
+      'junior-league-u17-u14',
+      'ladies-league',
+      'beach-soccer-tournaments',
+      '7-a-side-turf-tournaments'
+    )),
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+insert into storage.buckets (id, name, public, allowed_mime_types)
+values (
+  'gallery-videos',
+  'gallery-videos',
+  true,
+  array['video/mp4', 'video/webm', 'video/quicktime']
+)
+on conflict (id) do update
+set public = excluded.public,
+    allowed_mime_types = excluded.allowed_mime_types;
+
 -- After creating an admin user in Supabase Authentication, add them here:
 -- insert into public.admin_profiles (id, email)
 -- select id, email from auth.users where email = 'admin@example.com'
@@ -36,6 +66,7 @@ create table if not exists public.gallery_photos (
 alter table public.admin_profiles enable row level security;
 alter table public.news_posts enable row level security;
 alter table public.gallery_photos enable row level security;
+alter table public.gallery_videos enable row level security;
 
 drop policy if exists "Admins can read their own profile" on public.admin_profiles;
 create policy "Admins can read their own profile"
@@ -68,6 +99,44 @@ on public.gallery_photos for all
 to authenticated
 using (exists (select 1 from public.admin_profiles where id = auth.uid()))
 with check (exists (select 1 from public.admin_profiles where id = auth.uid()));
-grant select on public.news_posts, public.gallery_photos to anon, authenticated;
-grant insert, update, delete on public.news_posts, public.gallery_photos to authenticated;
+
+drop policy if exists "Public can read gallery videos" on public.gallery_videos;
+create policy "Public can read gallery videos"
+on public.gallery_videos for select
+to anon, authenticated
+using (true);
+
+drop policy if exists "Admins can manage gallery videos" on public.gallery_videos;
+create policy "Admins can manage gallery videos"
+on public.gallery_videos for all
+to authenticated
+using (exists (select 1 from public.admin_profiles where id = auth.uid()))
+with check (exists (select 1 from public.admin_profiles where id = auth.uid()));
+
+drop policy if exists "Public can read gallery video files" on storage.objects;
+create policy "Public can read gallery video files"
+on storage.objects for select
+to anon, authenticated
+using (bucket_id = 'gallery-videos');
+
+drop policy if exists "Admins can upload gallery video files" on storage.objects;
+create policy "Admins can upload gallery video files"
+on storage.objects for insert
+to authenticated
+with check (
+  bucket_id = 'gallery-videos'
+  and exists (select 1 from public.admin_profiles where id = auth.uid())
+);
+
+drop policy if exists "Admins can delete gallery video files" on storage.objects;
+create policy "Admins can delete gallery video files"
+on storage.objects for delete
+to authenticated
+using (
+  bucket_id = 'gallery-videos'
+  and exists (select 1 from public.admin_profiles where id = auth.uid())
+);
+
+grant select on public.news_posts, public.gallery_photos, public.gallery_videos to anon, authenticated;
+grant insert, update, delete on public.news_posts, public.gallery_photos, public.gallery_videos to authenticated;
 grant select on public.admin_profiles to authenticated;

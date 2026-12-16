@@ -22,6 +22,15 @@ export type CmsGallery = {
   cloudinary_public_id?: string | null;
 };
 
+export type CmsGalleryVideo = {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  category: string;
+  storage_path: string;
+};
+
 function createPublicClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -80,4 +89,18 @@ export async function getGalleryPhotos(): Promise<CmsGallery[]> {
       category: sportsAlbumIdFromPublicId(photo.cloudinary_public_id) ?? "community",
     })),
   ];
+}
+
+export async function getGalleryVideos(): Promise<CmsGalleryVideo[]> {
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("gallery_videos")
+    .select("id,src,alt,caption,category,storage_path")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error) throw new Error(`Could not load gallery videos: ${error.message}`);
+  return data ?? [];
 }
