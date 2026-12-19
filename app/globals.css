@@ -273,3 +273,20 @@ ul.plain,ol.plain{padding-left:1.2rem}
   .home-values .two{grid-template-columns:1fr}
   .home-values{padding:3rem 0}
 }
+/* ===== Menu hover and close behaviour. Paste at the very BOTTOM of app/globals.css ===== */
+nav a:not(.btn){padding:.35rem .6rem;border-radius:6px;transition:background-color .15s,color .15s}
+nav a:not(.btn):hover,nav a:not(.btn):focus-visible{background:var(--mist);color:var(--blue)}
+.nav-btn{transition:transform .15s,box-shadow .15s}
+.nav-btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(16,36,43,.2)}
+.has-sub>a::after{content:"";display:inline-block;margin-left:.4em;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle;transition:transform .15s}
+.has-sub:hover>a::after,.has-sub:focus-within>a::after{transform:rotate(180deg)}
+.sub{display:block;visibility:hidden;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .15s,transform .15s,visibility .15s;z-index:12}
+.sub a:not(.btn){display:block;padding:.45rem 1rem;border-radius:0}
+.sub a:not(.btn):hover,.sub a:not(.btn):focus-visible{background:var(--mist);color:var(--blue)}
+.has-sub:hover .sub,.has-sub:focus-within .sub{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+.desktop-nav .has-sub.is-closed .sub{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+.menu-btn{font:inherit;color:var(--ink);background:var(--white);padding:.45rem .9rem;border:1px solid #d5e3e1;border-radius:8px;font-weight:700;cursor:pointer;transition:background-color .15s}
+.menu-btn:hover{background:var(--mist)}
+.menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.mobile-nav .sub{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:none}
+@media (prefers-reduced-motion:reduce){.sub,.nav-btn,nav a,.has-sub>a::after{transition:none}}
