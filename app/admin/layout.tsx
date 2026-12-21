@@ -23,6 +23,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
           <Link href="/admin">Dashboard</Link>
           <Link href="/admin/news">News</Link>
           <Link href="/admin/gallery">Gallery</Link>
+          <Link href="/admin/film-and-arts">Film and Arts</Link>
           <form action="/admin/logout" method="post"><button className="btn ghost" type="submit">Sign out</button></form>
         </nav>
       </header>

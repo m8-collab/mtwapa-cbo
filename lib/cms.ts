@@ -31,6 +31,15 @@ export type CmsGalleryVideo = {
   storage_path: string;
 };
 
+export type CmsFilmAndArtsItem = {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  link_url: string;
+  link_label: string;
+};
+
 function createPublicClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -102,5 +111,25 @@ export async function getGalleryVideos(): Promise<CmsGalleryVideo[]> {
     .order("created_at", { ascending: false });
 
   if (error) throw new Error(`Could not load gallery videos: ${error.message}`);
+  return data ?? [];
+}
+
+export async function getFilmAndArtsItems(): Promise<CmsFilmAndArtsItem[]> {
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("film_art_items")
+    .select("id,src,alt,caption,link_url,link_label")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    if (error.code === "PGRST205") {
+      console.warn("Film and Arts table is not available. Apply supabase/schema.sql.");
+      return [];
+    }
+    throw new Error(`Could not load Film and Arts items: ${error.message}`);
+  }
   return data ?? [];
 }

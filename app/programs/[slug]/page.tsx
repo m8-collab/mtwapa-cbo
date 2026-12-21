@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { programs, editions, fields, sponsorship, site, waLink } from "@/lib/site";
+import { getFilmAndArtsItems } from "@/lib/cms";
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
 import Icon from "@/components/Icon";
@@ -21,6 +22,7 @@ export default async function Program({ params }: Props) {
   const { slug } = await params;
   const p = programs.find((x) => x.slug === slug);
   if (!p) notFound();
+  const filmAndArtsItems = p.slug === "film-and-arts" ? await getFilmAndArtsItems() : [];
   return (
     <>
       <PageHead title={p.title} intro={p.short} />
@@ -80,6 +82,27 @@ export default async function Program({ params }: Props) {
               w={720}
               h={1080}
             />
+          </div>
+        </section>
+      )}
+
+      {p.slug === "film-and-arts" && (
+        <section className="section tint">
+          <div className="wrap">
+            <h2>Film and Arts stories</h2>
+            {!filmAndArtsItems.length ? <p>New Film and Arts stories are coming soon.</p> : (
+              <div className="grid">
+                {filmAndArtsItems.map((item) => (
+                  <article className="card" key={item.id}>
+                    <Photo src={item.src} alt={item.alt} w={720} h={420} />
+                    <h3>{item.caption}</h3>
+                    <a className="more" href={item.link_url} target="_blank" rel="noopener noreferrer">
+                      {item.link_label} &rarr;
+                    </a>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}

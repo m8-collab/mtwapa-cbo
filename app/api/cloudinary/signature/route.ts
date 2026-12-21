@@ -3,6 +3,8 @@ import { v2 as cloudinary } from "cloudinary";
 import { createClient } from "@/lib/supabase/server";
 import { isSportsAlbumId } from "@/lib/sports";
 
+const standaloneFolders = new Set(["community", "news", "film-and-arts"]);
+
 export async function POST(request: Request) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -17,7 +19,7 @@ export async function POST(request: Request) {
 
   const body = await request.json();
   const category = typeof body.category === "string" ? body.category : "community";
-  if (category !== "community" && !isSportsAlbumId(category)) {
+  if (!standaloneFolders.has(category) && !isSportsAlbumId(category)) {
     return NextResponse.json({ error: "Invalid photo album" }, { status: 400 });
   }
 
@@ -30,7 +32,11 @@ export async function POST(request: Request) {
   const timestamp = Math.round(Date.now() / 1000);
   const folder = category === "community"
     ? "mtwapa-cbo/gallery"
-    : `mtwapa-cbo/gallery/sports/${category}`;
+    : category === "news"
+      ? "mtwapa-cbo/news"
+      : category === "film-and-arts"
+        ? "mtwapa-cbo/gallery/film-and-arts"
+        : `mtwapa-cbo/gallery/sports/${category}`;
   const signature = cloudinary.utils.api_sign_request(
     { timestamp, folder },
     process.env.CLOUDINARY_API_SECRET!,
