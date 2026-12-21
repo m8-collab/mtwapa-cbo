@@ -32,7 +32,6 @@ function NavigationLinks({ label, onNavigate }: { label: string; onNavigate: () 
         </ul>
       </div>
       <Link href="/events" onClick={pick}>Events</Link>
-      <a href={site.leagueUrl} target="_blank" rel="noopener noreferrer" onClick={pick}>Premier League</a>
       <Link href="/news" onClick={pick}>News</Link>
       <Link href="/gallery" onClick={pick}>Gallery</Link>
       <Link href="/contact" onClick={pick}>Contact</Link>
