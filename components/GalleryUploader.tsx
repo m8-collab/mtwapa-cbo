@@ -83,8 +83,34 @@ export default function GalleryUploader({ onUploaded }: Props) {
               `https://api.cloudinary.com/v1_1/${uploadSignature.cloudName}/image/upload`,
               { method: "POST", body: uploadData },
             );
-            if (!uploadResponse.ok) throw new Error("Cloudinary rejected the image upload.");
-            const uploaded: CloudinaryUpload = await uploadResponse.json();
+            const uploadResult: unknown = await uploadResponse.json();
+            if (!uploadResponse.ok) {
+              const cloudinaryError =
+                typeof uploadResult === "object" &&
+                uploadResult !== null &&
+                "error" in uploadResult &&
+                typeof uploadResult.error === "object" &&
+                uploadResult.error !== null &&
+                "message" in uploadResult.error &&
+                typeof uploadResult.error.message === "string"
+                  ? uploadResult.error.message
+                  : "Cloudinary rejected the image upload.";
+              throw new Error(cloudinaryError);
+            }
+            if (
+              typeof uploadResult !== "object" ||
+              uploadResult === null ||
+              !("secure_url" in uploadResult) ||
+              typeof uploadResult.secure_url !== "string" ||
+              !("public_id" in uploadResult) ||
+              typeof uploadResult.public_id !== "string"
+            ) {
+              throw new Error("Cloudinary returned an invalid image upload response.");
+            }
+            const uploaded: CloudinaryUpload = {
+              secure_url: uploadResult.secure_url,
+              public_id: uploadResult.public_id,
+            };
             const mediaText = createGalleryMediaText(category);
             saveBody = {
               mediaType: "image",
