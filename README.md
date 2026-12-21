@@ -52,3 +52,5 @@ I'm learning by building: improving my frontend skills, writing cleaner backend 
 
 - GitHub: [@m8-collab](https://github.com/m8-collab)
 - Mtwapa Premier League: [mtwapapremierleague.com](https://mtwapapremierleague.com)
+- Email: nzakaisaac9@gmail.com
+- Whatsapp: 0723433838
