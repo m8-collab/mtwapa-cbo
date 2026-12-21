@@ -14,8 +14,8 @@ export default function Donate() {
             <h2>Give by M-Pesa</h2>
             <ol className="plain">
               <li>Open M-Pesa and choose Lipa na M-Pesa, then Paybill.</li>
-              <li>Enter business number <strong>{site.paybill}</strong>.</li>
-              <li>Enter account number <strong>{site.account}</strong>.</li>
+              <li>Enter business number <code className="pay">{site.paybill}</code>.</li>
+              <li>Enter account number <code className="pay">{site.account}</code>.</li>
               <li>Enter your amount and your M-Pesa PIN, then send.</li>
             </ol>
             {site.bank && <p><strong>Bank transfer:</strong> {site.bank}</p>}

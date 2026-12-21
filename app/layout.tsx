@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: `${site.name}: youth empowerment and community development in Mtwapa`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: "./" },
-  openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description, images: [{ url: `${siteUrl}/images/og.jpg`, width: 1200, height: 630 }] },
+  openGraph: { type: "website", locale: "en_KE", url: siteUrl, siteName: site.name, title: site.name, description: site.description, images: [{ url: `${siteUrl}/images/og.jpg`, width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: site.name, description: site.description, images: [`${siteUrl}/images/og.jpg`] },
 };
 
@@ -41,3 +41,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
+
+export const viewport = { themeColor: "#0369A1" };
