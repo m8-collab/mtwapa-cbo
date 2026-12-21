@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { programs, editions, fields, sponsorship, site, waLink } from "@/lib/site";
-import { getFilmAndArtsItems } from "@/lib/cms";
+import { getFilmAndArtsItems, getProgramMedia } from "@/lib/cms";
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
 import Icon from "@/components/Icon";
@@ -23,6 +23,7 @@ export default async function Program({ params }: Props) {
   const p = programs.find((x) => x.slug === slug);
   if (!p) notFound();
   const filmAndArtsItems = p.slug === "film-and-arts" ? await getFilmAndArtsItems() : [];
+  const programMedia = await getProgramMedia(p.slug);
   return (
     <>
       <PageHead title={p.title} intro={p.short} />
@@ -103,6 +104,32 @@ export default async function Program({ params }: Props) {
                 ))}
               </div>
             )}
+
+          </div>
+        </section>
+      )}
+
+      {programMedia.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <h2>Photos and videos</h2>
+            <div className="grid">
+              {programMedia.map((item) => (
+                <article className="card program-media-card" key={item.id}>
+                  {item.media_type === "photo" && item.src ? (
+                    <Photo src={item.src} alt={item.alt} w={720} h={420} />
+                  ) : (
+                    <div className="program-media-link-icon" aria-hidden="true">▶</div>
+                  )}
+                  <h3>{item.title}</h3>
+                  {item.media_type === "video_link" && item.link_url && (
+                    <a className="more" href={item.link_url} target="_blank" rel="noopener noreferrer">
+                      {item.link_label || "View video"} &rarr;
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}

@@ -3,7 +3,7 @@ import { v2 as cloudinary } from "cloudinary";
 import { createClient } from "@/lib/supabase/server";
 import { isSportsAlbumId } from "@/lib/sports";
 
-const standaloneFolders = new Set(["community", "news", "film-and-arts"]);
+const standaloneFolders = new Set(["community", "news", "film-and-arts", "program-media"]);
 
 export async function POST(request: Request) {
   const supabase = await createClient();
@@ -36,7 +36,9 @@ export async function POST(request: Request) {
       ? "mtwapa-cbo/news"
       : category === "film-and-arts"
         ? "mtwapa-cbo/gallery/film-and-arts"
-        : `mtwapa-cbo/gallery/sports/${category}`;
+        : category === "program-media"
+          ? "mtwapa-cbo/program-media"
+          : `mtwapa-cbo/gallery/sports/${category}`;
   const signature = cloudinary.utils.api_sign_request(
     { timestamp, folder },
     process.env.CLOUDINARY_API_SECRET!,

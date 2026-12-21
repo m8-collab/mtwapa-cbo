@@ -3,17 +3,19 @@ import { createClient } from "@/lib/supabase/server";
 
 export default async function AdminDashboard() {
   const supabase = await createClient();
-  const [news, photos, videos, filmAndArts] = await Promise.all([
+  const [news, photos, videos, filmAndArts, programMedia] = await Promise.all([
     supabase.from("news_posts").select("*", { count: "exact", head: true }),
     supabase.from("gallery_photos").select("*", { count: "exact", head: true }),
     supabase.from("gallery_videos").select("*", { count: "exact", head: true }),
     supabase.from("film_art_items").select("*", { count: "exact", head: true }),
+    supabase.from("program_media").select("*", { count: "exact", head: true }),
   ]);
 
   const counts = {
     news: news.count ?? 0,
     gallery: (photos.count ?? 0) + (videos.count ?? 0),
     filmAndArts: filmAndArts.count ?? 0,
+    programMedia: programMedia.count ?? 0,
   };
 
   return (
@@ -43,6 +45,11 @@ export default async function AdminDashboard() {
           <div><p>Film and Arts</p><strong>{counts.filmAndArts}</strong></div>
           <Link href="/admin/film-and-arts">Manage stories →</Link>
         </article>
+        <article className="admin-stat-card admin-stat-program">
+          <span className="admin-stat-icon" aria-hidden="true">◇</span>
+          <div><p>What We Do media</p><strong>{counts.programMedia}</strong></div>
+          <Link href="/admin/program-media">Manage media →</Link>
+        </article>
       </div>
 
       <div className="admin-dashboard-panels">
@@ -66,6 +73,11 @@ export default async function AdminDashboard() {
               <strong>Add Film and Arts story</strong>
               <p>Pair a photo with a social media link.</p>
             </Link>
+            <Link href="/admin/program-media" className="admin-action-card">
+              <span aria-hidden="true">＋</span>
+              <strong>Add What We Do media</strong>
+              <p>Upload photos or add video links to every category.</p>
+            </Link>
           </div>
         </section>
 
@@ -75,6 +87,7 @@ export default async function AdminDashboard() {
           <div className="admin-summary-row"><span>News</span><strong>{counts.news}</strong></div>
           <div className="admin-summary-row"><span>Gallery media</span><strong>{counts.gallery}</strong></div>
           <div className="admin-summary-row"><span>Film and Arts</span><strong>{counts.filmAndArts}</strong></div>
+          <div className="admin-summary-row"><span>What We Do media</span><strong>{counts.programMedia}</strong></div>
           <Link href="/" className="btn ghost">View website</Link>
         </section>
       </div>

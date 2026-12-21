@@ -40,6 +40,17 @@ export type CmsFilmAndArtsItem = {
   link_label: string;
 };
 
+export type CmsProgramMedia = {
+  id: string;
+  category: string;
+  media_type: "photo" | "video_link";
+  title: string;
+  src: string | null;
+  alt: string;
+  link_url: string | null;
+  link_label: string | null;
+};
+
 function createPublicClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -130,6 +141,27 @@ export async function getFilmAndArtsItems(): Promise<CmsFilmAndArtsItem[]> {
       return [];
     }
     throw new Error(`Could not load Film and Arts items: ${error.message}`);
+  }
+  return data ?? [];
+}
+
+export async function getProgramMedia(category: string): Promise<CmsProgramMedia[]> {
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+
+  const { data, error } = await supabase
+    .from("program_media")
+    .select("id,category,media_type,title,src,alt,link_url,link_label")
+    .eq("category", category)
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    if (error.code === "PGRST205" || error.code === "42501") {
+      console.warn("Program media table is not available or lacks public read access.");
+      return [];
+    }
+    throw new Error(`Could not load What We Do media: ${error.message}`);
   }
   return data ?? [];
 }

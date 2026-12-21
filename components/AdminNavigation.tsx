@@ -8,6 +8,7 @@ const links = [
   { href: "/admin/news", label: "News", icon: "◫" },
   { href: "/admin/gallery", label: "Gallery", icon: "▧" },
   { href: "/admin/film-and-arts", label: "Film and Arts", icon: "▷" },
+  { href: "/admin/program-media", label: "What We Do", icon: "◇" },
 ];
 
 export default function AdminNavigation() {
