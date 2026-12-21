@@ -329,3 +329,84 @@ code.pay{font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,monospace;f
 body{min-height:100svh;display:flex;flex-direction:column}
 main{flex:1 0 auto}
 .fullscreen{min-height:100svh}
+
+/* Admin dashboard */
+body:has(.admin-shell) .header,
+body:has(.admin-shell) .footer{display:none}
+body:has(.admin-shell) main{display:block;flex:1}
+body:has(.admin-shell){background:#eef8f7}
+.admin-shell{min-height:100svh;display:grid;grid-template-columns:252px minmax(0,1fr);background:#eef8f7}
+.admin-sidebar{position:sticky;top:0;height:100svh;padding:1.6rem 1.15rem;display:flex;flex-direction:column;background:#f8ffff;border-right:1px solid #dbeceb}
+.admin-brand{display:flex;align-items:center;gap:.65rem;padding:.25rem .55rem 1.35rem;color:var(--sea);font-family:var(--font-display),sans-serif;font-size:1.2rem;font-weight:800;text-decoration:none}
+.admin-brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.admin-nav{display:grid;gap:.55rem}
+.admin-nav-link{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;border-radius:14px;color:#527073;text-decoration:none;font-weight:700}
+.admin-nav-link span{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#daf1ef;color:var(--sea);font-size:.95rem}
+.admin-nav-link:hover{background:#e4f4f2;color:var(--sea)}
+.admin-nav-link-active{background:linear-gradient(100deg,#047a72,#0a9a91);color:#fff;box-shadow:0 8px 18px rgba(4,122,114,.22)}
+.admin-nav-link-active span{background:rgba(255,255,255,.18);color:#fff}
+.admin-signout{margin-top:auto;padding:.8rem}
+.admin-signout .btn{width:100%}
+.admin-main{min-width:0}
+.admin-topbar{height:92px;padding:0 clamp(1.25rem,4vw,3.4rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;background:rgba(248,255,255,.9);border-bottom:1px solid #dbeceb}
+.admin-welcome{margin:0;color:#07918a;font-weight:700}
+.admin-topbar-title{margin:.15rem 0 0;font-size:.92rem;color:#587377}
+.admin-profile{display:flex;align-items:center;gap:.7rem;font-size:.92rem;font-weight:700;color:#324d52}
+.admin-avatar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:#0a9a91;color:#fff;font-weight:800}
+.admin-content{padding:clamp(1.35rem,3vw,3rem);max-width:1320px;margin:0 auto}
+.admin-dashboard{max-width:1180px;margin:0 auto}
+.admin-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:1.6rem}
+.admin-page-heading h1{margin:.15rem 0 .35rem;font-size:clamp(2.2rem,5vw,3.8rem)}
+.admin-page-heading p:not(.admin-eyebrow){margin:0;color:#587377}
+.admin-eyebrow{margin:0;color:#07918a;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.admin-status-pill{padding:.55rem .9rem;border-radius:999px;background:#fff;color:#0a8f86;font-size:.85rem;font-weight:800;box-shadow:0 7px 18px rgba(16,36,43,.07)}
+.admin-status-pill span{color:#25b96f;margin-right:.25rem}
+.admin-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-bottom:1.25rem}
+.admin-stat-card{position:relative;min-height:168px;padding:1.35rem;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:1rem;background:#fff;border:1px solid #dcebea;border-radius:20px;box-shadow:0 12px 30px rgba(16,36,43,.07)}
+.admin-stat-card>div p{margin:.1rem 0;color:#587377;font-size:.9rem}
+.admin-stat-card>div strong{display:block;font-size:2.25rem;line-height:1;color:#19383d}
+.admin-stat-card>a{grid-column:1/-1;align-self:end;color:#07877f;font-size:.87rem;font-weight:800;text-decoration:none}
+.admin-stat-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#daf1ef;color:#07877f;font-size:1.35rem}
+.admin-stat-gallery .admin-stat-icon{background:#dbe8ff;color:#3c66b2}
+.admin-stat-arts .admin-stat-icon{background:#ffe2e6;color:#bd5162}
+.admin-dashboard-panels{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.7fr);gap:1.25rem}
+.admin-panel{padding:1.45rem;background:#fff;border:1px solid #dcebea;border-radius:20px;box-shadow:0 12px 30px rgba(16,36,43,.07)}
+.admin-panel h2{margin:.15rem 0 1.1rem;font-size:1.35rem}
+.admin-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.admin-action-card{min-height:142px;padding:1.1rem;display:flex;flex-direction:column;border:1px solid #dcebea;border-radius:15px;color:#2c484c;text-decoration:none;background:#f8ffff}
+.admin-action-card:hover{border-color:#87cbc5;transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,36,43,.06)}
+.admin-action-card>span{width:34px;height:34px;display:grid;place-items:center;margin-bottom:.75rem;border-radius:10px;background:#daf1ef;color:#07877f;font-weight:800}
+.admin-action-card strong{font-size:.95rem}
+.admin-action-card p{margin:.35rem 0 0;color:#587377;font-size:.82rem}
+.admin-summary-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid #e5eeee;color:#587377}
+.admin-summary-row strong{color:#19383d}
+.admin-content-summary .btn{margin-top:1.25rem}
+@media(max-width:900px){
+  .admin-shell{grid-template-columns:88px minmax(0,1fr)}
+  .admin-sidebar{padding:1.2rem .55rem}
+  .admin-brand{justify-content:center;padding:.25rem .25rem 1.2rem}
+  .admin-brand span,.admin-nav-link{font-size:0}
+  .admin-nav-link{justify-content:center;padding:.75rem .35rem}
+  .admin-nav-link span{font-size:1rem}
+  .admin-signout{padding:.25rem}
+  .admin-signout .btn{font-size:0;padding:.65rem}
+  .admin-signout .btn::after{content:"Exit";font-size:.85rem}
+  .admin-dashboard-grid{grid-template-columns:1fr}
+  .admin-dashboard-panels{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .admin-shell{display:block}
+  .admin-sidebar{position:relative;height:auto;padding:.75rem;display:flex;flex-direction:row;align-items:center;gap:.75rem;border-right:0;border-bottom:1px solid #dbeceb}
+  .admin-brand{padding:0;margin-right:auto}
+  .admin-brand span{display:none}
+  .admin-nav{display:flex;gap:.25rem}
+  .admin-nav-link{padding:.55rem}
+  .admin-nav-link span{width:25px;height:25px}
+  .admin-signout{display:none}
+  .admin-topbar{height:auto;padding:.9rem 1rem}
+  .admin-profile span:last-child{display:none}
+  .admin-content{padding:1.1rem}
+  .admin-page-heading{align-items:flex-start}
+  .admin-status-pill{display:none}
+  .admin-action-grid{grid-template-columns:1fr}
+}

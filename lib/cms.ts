@@ -125,8 +125,8 @@ export async function getFilmAndArtsItems(): Promise<CmsFilmAndArtsItem[]> {
     .order("created_at", { ascending: false });
 
   if (error) {
-    if (error.code === "PGRST205") {
-      console.warn("Film and Arts table is not available. Apply supabase/schema.sql.");
+    if (error.code === "PGRST205" || error.code === "42501") {
+      console.warn("Film and Arts table is not available or lacks public read access.");
       return [];
     }
     throw new Error(`Could not load Film and Arts items: ${error.message}`);
