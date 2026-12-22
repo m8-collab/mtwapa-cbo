@@ -9,6 +9,7 @@ export default function Home() {
   return (
     <>
       <section className="home-hero-section">
+        <PillarCarousel programs={programs} variant="hero" />
         <div className="wrap home-hero">
           <div className="home-hero-copy">
             <p className="eyebrow">{site.tagline}</p>
@@ -19,7 +20,6 @@ export default function Home() {
               <Link href="/about" className="btn ghost">Discover our work</Link>
             </div>
           </div>
-          <PillarCarousel programs={programs} variant="hero" />
         </div>
       </section>
 
