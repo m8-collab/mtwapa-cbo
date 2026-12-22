@@ -3,6 +3,7 @@ import { site, programs, vision, mission, news } from "@/lib/site";
 import Stats from "@/components/Stats";
 import ProgramCard from "@/components/ProgramCard";
 import Photo from "@/components/Photo";
+import PillarCarousel from "@/components/PillarCarousel";
 
 export default function Home() {
   return (
@@ -87,10 +88,7 @@ export default function Home() {
             <h2>Our six pillars</h2>
             <p>Explore the six areas through which we empower young people and strengthen our community.</p>
           </div>
-          <div className="home-pillar-scroller" role="region" aria-label="Six CBO pillars. Scroll horizontally to explore." tabIndex={0}>
-            {programs.map((p) => <ProgramCard key={p.slug} p={p} />)}
-          </div>
-          <p className="home-pillar-hint">Swipe or scroll sideways to explore all six pillars.</p>
+          <PillarCarousel programs={programs} />
         </div>
       </section>
 
