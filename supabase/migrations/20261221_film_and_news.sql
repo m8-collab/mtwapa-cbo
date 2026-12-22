@@ -27,3 +27,6 @@ on public.film_art_items for all
 to authenticated
 using (exists (select 1 from public.admin_profiles where id = auth.uid()))
 with check (exists (select 1 from public.admin_profiles where id = auth.uid()));
+
+grant select on public.film_art_items to anon, authenticated;
+grant insert, update, delete on public.film_art_items to authenticated;

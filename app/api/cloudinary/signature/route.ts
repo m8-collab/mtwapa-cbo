@@ -17,16 +17,35 @@ export async function POST(request: Request) {
     .maybeSingle();
   if (!profile) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
-  const body = await request.json();
-  const category = typeof body.category === "string" ? body.category : "community";
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+  if (
+    typeof body !== "object"
+    || body === null
+    || !("category" in body)
+    || typeof body.category !== "string"
+  ) {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+  const category = body.category;
   if (!standaloneFolders.has(category) && !isSportsAlbumId(category)) {
     return NextResponse.json({ error: "Invalid photo album" }, { status: 400 });
   }
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  if (!cloudName || !apiKey || !apiSecret) {
+    return NextResponse.json({ error: "Upload is unavailable" }, { status: 503 });
+  }
 
   cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET,
+    cloud_name: cloudName,
+    api_key: apiKey,
+    api_secret: apiSecret,
   });
 
   const timestamp = Math.round(Date.now() / 1000);
@@ -41,14 +60,14 @@ export async function POST(request: Request) {
           : `mtwapa-cbo/gallery/sports/${category}`;
   const signature = cloudinary.utils.api_sign_request(
     { timestamp, folder },
-    process.env.CLOUDINARY_API_SECRET!,
+    apiSecret,
   );
 
   return NextResponse.json({
     timestamp,
     folder,
     signature,
-    cloudName: process.env.CLOUDINARY_CLOUD_NAME,
-    apiKey: process.env.CLOUDINARY_API_KEY,
+    cloudName,
+    apiKey,
   });
 }

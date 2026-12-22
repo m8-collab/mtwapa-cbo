@@ -2,7 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { v2 as cloudinary } from "cloudinary";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
+import {
+  isCloudinaryUrl,
+  isSafeCloudinaryPublicId,
+  isValidHttpUrl,
+  isValidUuid,
+  sanitizeText,
+} from "@/lib/security";
 
 type FilmAndArtsInput = {
   src: string;
@@ -12,27 +19,19 @@ type FilmAndArtsInput = {
   linkLabel: string;
 };
 
-function validHttpUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
 export async function saveFilmAndArtsItem(input: FilmAndArtsInput) {
-  const caption = input.caption.trim();
-  const linkUrl = input.linkUrl.trim();
-  const linkLabel = input.linkLabel.trim();
-  if (!validHttpUrl(input.src) || !input.publicId.trim()) {
+  if (!input || typeof input !== "object") throw new Error("Invalid Film and Arts item.");
+  const caption = sanitizeText(input.caption, 160);
+  const linkUrl = sanitizeText(input.linkUrl, 2000);
+  const linkLabel = sanitizeText(input.linkLabel, 80);
+  if (!isCloudinaryUrl(input.src) || !isSafeCloudinaryPublicId(input.publicId)) {
     throw new Error("A valid Cloudinary image is required.");
   }
-  if (!caption || !validHttpUrl(linkUrl)) {
+  if (!caption || !isValidHttpUrl(linkUrl)) {
     throw new Error("Enter a caption and a valid YouTube or social media URL.");
   }
 
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const { error } = await supabase.from("film_art_items").insert({
     src: input.src,
     alt: caption,
@@ -46,8 +45,8 @@ export async function saveFilmAndArtsItem(input: FilmAndArtsInput) {
 }
 
 export async function deleteFilmAndArtsItem(id: string) {
-  if (!id) throw new Error("Missing Film and Arts item.");
-  const supabase = await createClient();
+  if (!isValidUuid(id)) throw new Error("Missing Film and Arts item.");
+  const { supabase } = await requireAdmin();
   const { data: item, error: lookupError } = await supabase
     .from("film_art_items")
     .select("cloudinary_public_id")

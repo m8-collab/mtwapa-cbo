@@ -2,7 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { v2 as cloudinary } from "cloudinary";
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/admin-auth";
+import {
+  isCloudinaryUrl,
+  isSafeCloudinaryPublicId,
+  isValidUuid,
+  sanitizeText,
+} from "@/lib/security";
 
 type NewsInput = {
   title: string;
@@ -15,32 +21,26 @@ type NewsInput = {
   published: boolean;
 };
 
-function validHttpUrl(value: string) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "http:" || url.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
 export async function saveNews(input: NewsInput) {
-  const title = input.title.trim();
-  const slug = input.slug.trim();
-  const excerpt = input.excerpt.trim();
-  const date = input.date.trim();
-  const body = input.body.map((paragraph) => paragraph.trim()).filter(Boolean);
+  if (!input || typeof input !== "object") throw new Error("Invalid news post.");
+  if (!Array.isArray(input.body)) throw new Error("Invalid news paragraphs.");
+  if (typeof input.published !== "boolean") throw new Error("Invalid publish status.");
+  const title = sanitizeText(input.title, 160);
+  const slug = sanitizeText(input.slug, 160);
+  const excerpt = sanitizeText(input.excerpt, 500);
+  const date = sanitizeText(input.date, 80);
+  const body = input.body.map((paragraph) => sanitizeText(paragraph, 5000)).filter(Boolean);
   if (!title || !slug || !excerpt || !date || !body.length) {
     throw new Error("Please complete all required news fields.");
   }
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     throw new Error("The slug can only contain lowercase letters, numbers and hyphens.");
   }
-  if (!validHttpUrl(input.imageUrl) || !input.imagePublicId.trim()) {
+  if (!isCloudinaryUrl(input.imageUrl) || !isSafeCloudinaryPublicId(input.imagePublicId)) {
     throw new Error("A valid Cloudinary image is required.");
   }
 
-  const supabase = await createClient();
+  const { supabase } = await requireAdmin();
   const { error } = await supabase.from("news_posts").insert({
     title,
     slug,
@@ -59,8 +59,8 @@ export async function saveNews(input: NewsInput) {
 }
 
 export async function deleteNews(id: string) {
-  if (!id) throw new Error("Missing news post.");
-  const supabase = await createClient();
+  if (!isValidUuid(id)) throw new Error("Missing news post.");
+  const { supabase } = await requireAdmin();
   const { data: post, error: lookupError } = await supabase
     .from("news_posts")
     .select("slug,image_public_id")

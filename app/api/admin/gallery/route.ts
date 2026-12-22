@@ -2,6 +2,12 @@ import { NextResponse } from "next/server";
 import { v2 as cloudinary } from "cloudinary";
 import { createClient } from "@/lib/supabase/server";
 import { isSportsAlbumId, sportsAlbumIdFromPublicId } from "@/lib/sports";
+import {
+  isCloudinaryUrl,
+  isSafeCloudinaryPublicId,
+  isValidUuid,
+  sanitizeText,
+} from "@/lib/security";
 
 async function requireAdmin() {
   const supabase = await createClient();
@@ -44,39 +50,65 @@ export async function GET() {
 export async function POST(request: Request) {
   const { supabase, authorized } = await requireAdmin();
   if (!authorized) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const body = await request.json();
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+  if (typeof body !== "object" || body === null) {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
-  if (typeof body.caption !== "string" || !body.caption.trim()) {
+  if (!("caption" in body) || typeof body.caption !== "string") {
     return NextResponse.json({ error: "A caption is required" }, { status: 400 });
   }
-  const category = typeof body.category === "string" ? body.category : "community";
+  const caption = sanitizeText(body.caption, 300);
+  if (!caption) return NextResponse.json({ error: "A caption is required" }, { status: 400 });
+  const category = "category" in body ? body.category : "community";
+  if (typeof category !== "string") {
+    return NextResponse.json({ error: "Invalid gallery album" }, { status: 400 });
+  }
   if (category !== "community" && !isSportsAlbumId(category)) {
     return NextResponse.json({ error: "Invalid gallery album" }, { status: 400 });
   }
 
-  if (body.mediaType === "video") {
-    if (typeof body.storagePath !== "string" || !/^[-\w.]+\/[-\w.]+$/.test(body.storagePath)) {
+  if ("mediaType" in body && body.mediaType === "video") {
+    if (!("storagePath" in body) || typeof body.storagePath !== "string" || !/^[-\w.]+\/[-\w.]+$/.test(body.storagePath)) {
       return NextResponse.json({ error: "Invalid video storage path" }, { status: 400 });
     }
     const src = supabase.storage.from("gallery-videos").getPublicUrl(body.storagePath).data.publicUrl;
     const { error } = await supabase.from("gallery_videos").insert({
       src,
       storage_path: body.storagePath,
-      alt: typeof body.alt === "string" && body.alt.trim() ? body.alt.trim() : body.caption.trim(),
-      caption: body.caption.trim(),
+      alt: "alt" in body && typeof body.alt === "string" && sanitizeText(body.alt, 300)
+        ? sanitizeText(body.alt, 300)
+        : caption,
+      caption,
       category,
     });
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
     return NextResponse.json({ ok: true });
   }
 
-  if (body.mediaType !== "image" || typeof body.src !== "string" || !body.src || !body.publicId) {
+  if (
+    !("mediaType" in body) ||
+    body.mediaType !== "image" ||
+    !("src" in body) ||
+    typeof body.src !== "string" ||
+    !isCloudinaryUrl(body.src) ||
+    !("publicId" in body) ||
+    typeof body.publicId !== "string" ||
+    !isSafeCloudinaryPublicId(body.publicId)
+  ) {
     return NextResponse.json({ error: "Missing image details" }, { status: 400 });
   }
   const { error } = await supabase.from("gallery_photos").insert({
     src: body.src,
-    alt: typeof body.alt === "string" && body.alt.trim() ? body.alt.trim() : body.caption.trim(),
-    caption: body.caption.trim(),
+    alt: "alt" in body && typeof body.alt === "string" && sanitizeText(body.alt, 300)
+      ? sanitizeText(body.alt, 300)
+      : caption,
+    caption,
     cloudinary_public_id: body.publicId,
   });
   if (error) return NextResponse.json({ error: error.message }, { status: 400 });
@@ -86,10 +118,23 @@ export async function POST(request: Request) {
 export async function DELETE(request: Request) {
   const { supabase, authorized } = await requireAdmin();
   if (!authorized) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const body = await request.json();
-  if (!body.id) return NextResponse.json({ error: "Missing photo id" }, { status: 400 });
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+  if (
+    typeof body !== "object" ||
+    body === null ||
+    !("id" in body) ||
+    typeof body.id !== "string" ||
+    !isValidUuid(body.id)
+  ) {
+    return NextResponse.json({ error: "Missing photo id" }, { status: 400 });
+  }
 
-  if (body.mediaType === "video") {
+  if ("mediaType" in body && body.mediaType === "video") {
     const { data: video, error: lookupError } = await supabase
       .from("gallery_videos")
       .select("storage_path")
@@ -108,13 +153,24 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (body.publicId) {
+  const { data: photo, error: photoLookupError } = await supabase
+    .from("gallery_photos")
+    .select("cloudinary_public_id")
+    .eq("id", body.id)
+    .maybeSingle();
+  if (photoLookupError) return NextResponse.json({ error: photoLookupError.message }, { status: 400 });
+  if (!photo) return NextResponse.json({ error: "Photo not found" }, { status: 404 });
+
+  if (isSafeCloudinaryPublicId(photo.cloudinary_public_id)) {
     cloudinary.config({
       cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
       api_key: process.env.CLOUDINARY_API_KEY,
       api_secret: process.env.CLOUDINARY_API_SECRET,
     });
-    await cloudinary.uploader.destroy(body.publicId);
+    const result = await cloudinary.uploader.destroy(photo.cloudinary_public_id);
+    if (result.result !== "ok" && result.result !== "not found") {
+      return NextResponse.json({ error: "The image could not be removed" }, { status: 400 });
+    }
   }
 
   const { error } = await supabase.from("gallery_photos").delete().eq("id", body.id);

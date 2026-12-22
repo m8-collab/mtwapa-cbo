@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { site } from "@/lib/site";
+import { sanitizeText } from "@/lib/security";
 
 type Field = "name" | "email" | "subject" | "message";
 type Errors = Partial<Record<Field, string>>;
@@ -15,7 +16,7 @@ export default function ContactForm() {
     const form = e.currentTarget;
     const d = new FormData(form);
     if (d.get("website")) return; // honeypot: bots fill this hidden field
-    const v = (k: Field) => String(d.get(k) ?? "").trim();
+    const v = (k: Field) => sanitizeText(String(d.get(k) ?? ""), k === "message" ? 2000 : 150);
     const errs: Errors = {};
     if (v("name").length < 2 || v("name").length > 100) errs.name = "Enter your name (2 to 100 characters).";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) errs.email = "Enter a valid email address.";

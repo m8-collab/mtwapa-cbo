@@ -211,3 +211,5 @@ using (
 grant select on public.news_posts, public.gallery_photos, public.gallery_videos to anon, authenticated;
 grant insert, update, delete on public.news_posts, public.gallery_photos, public.gallery_videos to authenticated;
 grant select on public.admin_profiles to authenticated;
+grant select on public.film_art_items, public.program_media to anon, authenticated;
+grant insert, update, delete on public.film_art_items, public.program_media to authenticated;
