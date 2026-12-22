@@ -13,7 +13,7 @@ export default function Home() {
         <div className="wrap home-hero">
           <div className="home-hero-copy">
             <p className="eyebrow">{site.tagline}</p>
-            <h1>Empowering young people. <em>Strengthening</em> our community.</h1>
+            <h1>Empowering young people. Strengthening our community.</h1>
             <p>{site.name} creates opportunities in Mtwapa through mentorship, education, creative arts, sports and enterprise. We help young people build skills, develop their talents and contribute to community life.</p>
             <div className="btns">
               <Link href="/get-involved" className="btn">Get involved</Link>
