@@ -19,13 +19,7 @@ export default function Home() {
               <Link href="/about" className="btn ghost">Discover our work</Link>
             </div>
           </div>
-          <div className="home-hero-media">
-            <Photo className="home-hero-photo" src="/images/WhatsApp Image 2026-12-01 at 12.14.12 AM (2).jpeg" alt="Mtwapa Premier CBO leaders at a youth empowerment event" w={900} h={640} />
-            <div className="home-hero-caption">
-              <span>Youth-led. Community-rooted.</span>
-              <strong>Opening opportunities in Mtwapa, together.</strong>
-            </div>
-          </div>
+          <PillarCarousel programs={programs} variant="hero" />
         </div>
       </section>
 

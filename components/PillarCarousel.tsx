@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import type { Program } from "@/lib/site";
 import Photo from "./Photo";
 
-export default function PillarCarousel({ programs }: { programs: Program[] }) {
+export default function PillarCarousel({ programs, variant = "section" }: { programs: Program[]; variant?: "section" | "hero" }) {
   const [current, setCurrent] = useState(0);
   const [manualPaused, setManualPaused] = useState(false);
   const [interactionPaused, setInteractionPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState<boolean | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const slideId = useId();
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,7 +49,7 @@ export default function PillarCarousel({ programs }: { programs: Program[] }) {
 
   return (
     <div
-      className="home-pillar-carousel"
+      className={variant === "hero" ? "home-hero-carousel" : "home-pillar-carousel"}
       role="region"
       aria-roledescription="carousel"
       aria-label="Our six pillars"
@@ -62,49 +63,68 @@ export default function PillarCarousel({ programs }: { programs: Program[] }) {
       }}
     >
       <article
-        id="pillar-slide"
-        className="home-pillar-slide"
+        id={slideId}
+        className={variant === "hero" ? "home-hero-slide" : "home-pillar-slide"}
         role="group"
         aria-roledescription="slide"
         aria-label={`${current + 1} of ${programs.length}: ${pillar.title}`}
         key={pillar.slug}
       >
         {pillar.image ? (
-          <Photo className="home-pillar-photo" src={pillar.image} alt={pillar.alt ?? pillar.title} w={900} h={620} />
+          <Photo
+            className={variant === "hero" ? "home-hero-photo" : "home-pillar-photo"}
+            src={pillar.image}
+            alt={pillar.alt ?? pillar.title}
+            w={900}
+            h={620}
+          />
         ) : (
-          <div className="home-pillar-photo home-pillar-photo-placeholder" role="img" aria-label={`${pillar.title} photo coming soon`} />
+          <div
+            className={`${variant === "hero" ? "home-hero-photo" : "home-pillar-photo"} home-pillar-photo-placeholder`}
+            role="img"
+            aria-label={`${pillar.title} photo coming soon`}
+          />
         )}
-        <div className="home-pillar-copy">
-          <p className="eyebrow">Pillar {current + 1} of {programs.length}</p>
-          <h3>{pillar.title}</h3>
-          <p>{pillar.short}</p>
-          <ul>
-            {pillar.activities.slice(0, 3).map((activity) => <li key={activity}>{activity}</li>)}
-          </ul>
-          <Link href={`/programs/${pillar.slug}`} className="more">Learn more about {pillar.title} &rarr;</Link>
-        </div>
+        {variant === "hero" ? (
+          <div className="home-hero-caption">
+            <span>Pillar {current + 1} of {programs.length} · {pillar.tag}</span>
+            <strong>{pillar.title}</strong>
+            <p>{pillar.short}</p>
+            <Link href={`/programs/${pillar.slug}`}>Explore this pillar &rarr;</Link>
+          </div>
+        ) : (
+          <div className="home-pillar-copy">
+            <p className="eyebrow">Pillar {current + 1} of {programs.length}</p>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.short}</p>
+            <ul>
+              {pillar.activities.slice(0, 3).map((activity) => <li key={activity}>{activity}</li>)}
+            </ul>
+            <Link href={`/programs/${pillar.slug}`} className="more">Learn more about {pillar.title} &rarr;</Link>
+          </div>
+        )}
       </article>
 
-      <div className="home-pillar-navigation">
-        <div className="home-pillar-arrows">
-          <button type="button" onClick={showPrevious} aria-label="Previous pillar" aria-controls="pillar-slide">&larr;</button>
-          <button type="button" onClick={showNext} aria-label="Next pillar" aria-controls="pillar-slide">&rarr;</button>
+      <div className={variant === "hero" ? "home-hero-carousel-navigation" : "home-pillar-navigation"}>
+        <div className={variant === "hero" ? "home-hero-carousel-arrows" : "home-pillar-arrows"}>
+          <button type="button" onClick={showPrevious} aria-label="Previous pillar" aria-controls={slideId}>&larr;</button>
+          <button type="button" onClick={showNext} aria-label="Next pillar" aria-controls={slideId}>&rarr;</button>
         </div>
-        <div className="home-pillar-dots" aria-label="Choose a pillar">
+        <div className={variant === "hero" ? "home-hero-carousel-dots" : "home-pillar-dots"} aria-label="Choose a pillar">
           {programs.map((program, index) => (
             <button
               type="button"
               key={program.slug}
               onClick={() => showSlide(index)}
               aria-label={`Show ${program.title} pillar`}
-              aria-controls="pillar-slide"
+              aria-controls={slideId}
               aria-current={index === current ? "true" : undefined}
             />
           ))}
         </div>
         <button
           type="button"
-          className="home-pillar-pause"
+          className={variant === "hero" ? "home-hero-carousel-pause" : "home-pillar-pause"}
           onClick={() => setManualPaused((paused) => !paused)}
           disabled={reduceMotion !== false}
           aria-label={manualPaused ? "Resume automatic pillar slides" : "Pause automatic pillar slides"}
