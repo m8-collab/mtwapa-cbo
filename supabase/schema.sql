@@ -50,12 +50,12 @@ create table if not exists public.gallery_videos (
 
 create table if not exists public.film_art_items (
   id uuid primary key default gen_random_uuid(),
-  src text not null,
+  src text,
   alt text not null default '',
   caption text not null,
   link_url text not null,
   link_label text not null default 'View content',
-  cloudinary_public_id text not null,
+  cloudinary_public_id text,
   sort_order integer not null default 0,
   created_at timestamptz not null default now()
 );

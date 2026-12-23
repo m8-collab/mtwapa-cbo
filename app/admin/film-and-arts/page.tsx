@@ -13,7 +13,6 @@ export default async function AdminFilmAndArts() {
   return (
     <section>
       <h2>Add Film and Arts item</h2>
-      <p>Upload a photo and add its YouTube, Facebook, Instagram, TikTok or other social media link.</p>
       <FilmAndArtsUploader />
 
       <h2 style={{ marginTop: "3rem" }}>Existing items</h2>

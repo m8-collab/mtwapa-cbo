@@ -49,7 +49,6 @@ export default function AdminGallery() {
   return (
     <section>
       <h2>Upload gallery media</h2>
-      <p>Choose an album to file your media in. Sports media will appear in that album on the Gallery page.</p>
       <GalleryUploader onUploaded={load} />
       <h2 style={{ marginTop: "3rem" }}>Gallery photos</h2>
       {error && <p className="err">{error}</p>}

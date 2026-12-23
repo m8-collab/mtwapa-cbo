@@ -12,8 +12,8 @@ import {
 } from "@/lib/security";
 
 type FilmAndArtsInput = {
-  src: string;
-  publicId: string;
+  src?: string | null;
+  publicId?: string | null;
   caption: string;
   linkUrl: string;
   linkLabel: string;
@@ -24,7 +24,8 @@ export async function saveFilmAndArtsItem(input: FilmAndArtsInput) {
   const caption = sanitizeText(input.caption, 160);
   const linkUrl = sanitizeText(input.linkUrl, 2000);
   const linkLabel = sanitizeText(input.linkLabel, 80);
-  if (!isCloudinaryUrl(input.src) || !isSafeCloudinaryPublicId(input.publicId)) {
+  const hasImage = Boolean(input.src || input.publicId);
+  if (hasImage && (!input.src || !input.publicId || !isCloudinaryUrl(input.src) || !isSafeCloudinaryPublicId(input.publicId))) {
     throw new Error("A valid Cloudinary image is required.");
   }
   if (!caption || !isValidHttpUrl(linkUrl)) {
@@ -33,12 +34,12 @@ export async function saveFilmAndArtsItem(input: FilmAndArtsInput) {
 
   const { supabase } = await requireAdmin();
   const { error } = await supabase.from("film_art_items").insert({
-    src: input.src,
+    src: input.src || null,
     alt: caption,
     caption,
     link_url: linkUrl,
     link_label: linkLabel || "View content",
-    cloudinary_public_id: input.publicId,
+    cloudinary_public_id: input.publicId || null,
   });
   if (error) throw new Error(error.message);
   revalidatePath("/programs/film-and-arts");
@@ -55,14 +56,16 @@ export async function deleteFilmAndArtsItem(id: string) {
   if (lookupError) throw new Error(lookupError.message);
   if (!item) throw new Error("Film and Arts item not found.");
 
-  cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET,
-  });
-  const result = await cloudinary.uploader.destroy(item.cloudinary_public_id);
-  if (result.result !== "ok" && result.result !== "not found") {
-    throw new Error("The image could not be removed from Cloudinary.");
+  if (item.cloudinary_public_id) {
+    cloudinary.config({
+      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+      api_key: process.env.CLOUDINARY_API_KEY,
+      api_secret: process.env.CLOUDINARY_API_SECRET,
+    });
+    const result = await cloudinary.uploader.destroy(item.cloudinary_public_id);
+    if (result.result !== "ok" && result.result !== "not found") {
+      throw new Error("The image could not be removed from Cloudinary.");
+    }
   }
 
   const { error } = await supabase.from("film_art_items").delete().eq("id", id);

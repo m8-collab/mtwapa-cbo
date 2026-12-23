@@ -509,6 +509,9 @@ body:has(.auth-shell){background:#edf4ff}
 .program-media-card img{display:block;width:100%;height:220px;object-fit:cover;border-radius:10px;margin-bottom:1rem}
 .program-media-card h3{margin:.25rem 0 .65rem}
 .program-media-link-icon{height:220px;display:grid;place-items:center;margin-bottom:1rem;border-radius:10px;background:linear-gradient(135deg,#047a72,#075985);color:#fff;font-size:3.2rem}
+.admin-upload-modes{display:flex;gap:.65rem;margin-bottom:.25rem}
+.admin-upload-modes button{padding:.65rem 1rem;background:#f8fbff;border:1px solid #dce6f2;border-radius:10px;color:#53697d;font-weight:700;cursor:pointer}
+.admin-upload-modes button.active{background:#2563eb;border-color:#2563eb;color:#fff}
 @media(max-width:900px){
   .admin-shell{grid-template-columns:88px minmax(0,1fr)}
   .admin-sidebar{padding:1.2rem .55rem}

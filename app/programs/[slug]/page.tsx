@@ -95,7 +95,11 @@ export default async function Program({ params }: Props) {
               <div className="grid">
                 {filmAndArtsItems.map((item) => (
                   <article className="card" key={item.id}>
-                    <Photo src={item.src} alt={item.alt} w={720} h={420} />
+                    {item.src ? (
+                      <Photo src={item.src} alt={item.alt} w={720} h={420} />
+                    ) : (
+                      <div className="program-media-link-icon" aria-hidden="true">▶</div>
+                    )}
                     <h3>{item.caption}</h3>
                     <a className="more" href={item.link_url} target="_blank" rel="noopener noreferrer">
                       {item.link_label} &rarr;

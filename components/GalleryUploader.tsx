@@ -178,7 +178,6 @@ export default function GalleryUploader({ onUploaded }: Props) {
 
   return (
     <form className="form" onSubmit={upload}>
-      <p>Images are stored in Cloudinary; videos are stored in Supabase.</p>
       <div className="field"><label htmlFor="media">Photos or videos</label><input id="media" name="media" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple required /></div>
       <div className="field">
         <label htmlFor="category">Gallery album</label>
@@ -187,7 +186,6 @@ export default function GalleryUploader({ onUploaded }: Props) {
           {sportsAlbums.map((album) => <option key={album.id} value={album.id}>{album.label}</option>)}
         </select>
       </div>
-      <p>Captions and accessible descriptions are created automatically.</p>
       {error && <p className="err">{error}</p>}
       {progress && <p>{progress}</p>}
       <button className="btn" type="submit" disabled={busy}>{busy ? "Uploading..." : "Upload media"}</button>

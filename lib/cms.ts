@@ -33,7 +33,7 @@ export type CmsGalleryVideo = {
 
 export type CmsFilmAndArtsItem = {
   id: string;
-  src: string;
+  src: string | null;
   alt: string;
   caption: string;
   link_url: string;
