@@ -423,7 +423,9 @@ body:has(.admin-shell){background:#eef8f7}
 .admin-eyebrow{margin:0;color:#07918a;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .admin-status-pill{padding:.55rem .9rem;border-radius:999px;background:#fff;color:#0a8f86;font-size:.85rem;font-weight:800;box-shadow:0 7px 18px rgba(16,36,43,.07)}
 .admin-status-pill span{color:#25b96f;margin-right:.25rem}
-.admin-dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-bottom:1.25rem}
+.admin-status-warning{color:#9a6112}
+.admin-status-warning span{color:#d89121}
+.admin-dashboard-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin-bottom:1.25rem}
 .admin-stat-card{position:relative;min-height:168px;padding:1.35rem;display:grid;grid-template-columns:auto 1fr;align-items:start;gap:1rem;background:#fff;border:1px solid #dcebea;border-radius:20px;box-shadow:0 12px 30px rgba(16,36,43,.07)}
 .admin-stat-card>div p{margin:.1rem 0;color:#587377;font-size:.9rem}
 .admin-stat-card>div strong{display:block;font-size:2.25rem;line-height:1;color:#19383d}
@@ -435,7 +437,7 @@ body:has(.admin-shell){background:#eef8f7}
 .admin-dashboard-panels{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.7fr);gap:1.25rem}
 .admin-panel{padding:1.45rem;background:#fff;border:1px solid #dcebea;border-radius:20px;box-shadow:0 12px 30px rgba(16,36,43,.07)}
 .admin-panel h2{margin:.15rem 0 1.1rem;font-size:1.35rem}
-.admin-action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.admin-action-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem}
 .admin-action-card{min-height:142px;padding:1.1rem;display:flex;flex-direction:column;border:1px solid #dcebea;border-radius:15px;color:#2c484c;text-decoration:none;background:#f8ffff}
 .admin-action-card:hover{border-color:#87cbc5;transform:translateY(-2px);box-shadow:0 8px 20px rgba(16,36,43,.06)}
 .admin-action-card>span{width:34px;height:34px;display:grid;place-items:center;margin-bottom:.75rem;border-radius:10px;background:#daf1ef;color:#07877f;font-weight:800}
@@ -444,6 +446,18 @@ body:has(.admin-shell){background:#eef8f7}
 .admin-summary-row{display:flex;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid #e5eeee;color:#587377}
 .admin-summary-row strong{color:#19383d}
 .admin-content-summary .btn{margin-top:1.25rem}
+.admin-sync-time{margin:1rem 0 0;color:#7a9094;font-size:.78rem}
+.admin-recent{margin-top:1.25rem}
+.admin-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.admin-recent-count{padding:.35rem .65rem;border-radius:999px;background:#eef8f7;color:#587377;font-size:.78rem;font-weight:700}
+.admin-activity-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.admin-activity-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.85rem;padding:.85rem;border:1px solid #e1eceb;border-radius:14px;color:#324d52;text-decoration:none}
+.admin-activity-item:hover{border-color:#87cbc5;background:#f8ffff}
+.admin-activity-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#daf1ef;color:#07877f;font-weight:800}
+.admin-activity-copy{min-width:0;display:grid;gap:.15rem}
+.admin-activity-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.admin-activity-copy small{color:#71878b}
+.admin-empty-state{margin:0;padding:1rem;color:#587377;background:#f8ffff;border-radius:12px}
 .program-media-card img{display:block;width:100%;height:220px;object-fit:cover;border-radius:10px;margin-bottom:1rem}
 .program-media-card h3{margin:.25rem 0 .65rem}
 .program-media-link-icon{height:220px;display:grid;place-items:center;margin-bottom:1rem;border-radius:10px;background:linear-gradient(135deg,#047a72,#075985);color:#fff;font-size:3.2rem}
@@ -459,6 +473,7 @@ body:has(.admin-shell){background:#eef8f7}
   .admin-signout .btn::after{content:"Exit";font-size:.85rem}
   .admin-dashboard-grid{grid-template-columns:1fr}
   .admin-dashboard-panels{grid-template-columns:1fr}
+  .admin-activity-list{grid-template-columns:1fr}
 }
 @media(max-width:620px){
   .admin-shell{display:block}
