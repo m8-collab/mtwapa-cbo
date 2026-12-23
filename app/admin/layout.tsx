@@ -32,8 +32,8 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       <div className="admin-main">
         <header className="admin-topbar">
           <div>
-            <p className="admin-welcome">Welcome back</p>
-            <p className="admin-topbar-title">Website Admin</p>
+            <p className="admin-welcome">Content Management System</p>
+            <p className="admin-topbar-title">Manage your website content, media and community updates</p>
           </div>
           <div className="admin-profile">
             <span className="admin-avatar" aria-hidden="true">{(profile.email || user.email || "A").charAt(0).toUpperCase()}</span>

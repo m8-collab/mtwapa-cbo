@@ -59,7 +59,7 @@ export async function proxy(request: NextRequest) {
   if (pathname.startsWith("/admin") && !user) {
     return NextResponse.redirect(new URL("/auth/login", request.url));
   }
-  if (pathname === "/auth/login" && user) {
+  if ((pathname === "/auth/login" || pathname === "/auth/signup") && user) {
     const { data: profile } = await supabase
       .from("admin_profiles")
       .select("id")
