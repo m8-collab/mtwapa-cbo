@@ -15,21 +15,24 @@ type FilmAndArtsInput = {
   src?: string | null;
   publicId?: string | null;
   caption: string;
-  linkUrl: string;
+  linkUrl?: string | null;
   linkLabel: string;
 };
 
 export async function saveFilmAndArtsItem(input: FilmAndArtsInput) {
   if (!input || typeof input !== "object") throw new Error("Invalid Film and Arts item.");
   const caption = sanitizeText(input.caption, 160);
-  const linkUrl = sanitizeText(input.linkUrl, 2000);
+  const linkUrl = sanitizeText(input.linkUrl || "", 2000);
   const linkLabel = sanitizeText(input.linkLabel, 80);
   const hasImage = Boolean(input.src || input.publicId);
   if (hasImage && (!input.src || !input.publicId || !isCloudinaryUrl(input.src) || !isSafeCloudinaryPublicId(input.publicId))) {
     throw new Error("A valid Cloudinary image is required.");
   }
-  if (!caption || !isValidHttpUrl(linkUrl)) {
-    throw new Error("Enter a caption and a valid YouTube or social media URL.");
+  if (!caption || (!hasImage && !linkUrl)) {
+    throw new Error("Add a photo or a YouTube or social media URL.");
+  }
+  if (linkUrl && !isValidHttpUrl(linkUrl)) {
+    throw new Error("Enter a valid YouTube or social media URL.");
   }
 
   const { supabase } = await requireAdmin();
@@ -37,7 +40,7 @@ export async function saveFilmAndArtsItem(input: FilmAndArtsInput) {
     src: input.src || null,
     alt: caption,
     caption,
-    link_url: linkUrl,
+    link_url: linkUrl || null,
     link_label: linkLabel || "View content",
     cloudinary_public_id: input.publicId || null,
   });

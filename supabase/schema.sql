@@ -53,7 +53,7 @@ create table if not exists public.film_art_items (
   src text,
   alt text not null default '',
   caption text not null,
-  link_url text not null,
+  link_url text,
   link_label text not null default 'View content',
   cloudinary_public_id text,
   sort_order integer not null default 0,

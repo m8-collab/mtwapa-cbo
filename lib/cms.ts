@@ -36,7 +36,7 @@ export type CmsFilmAndArtsItem = {
   src: string | null;
   alt: string;
   caption: string;
-  link_url: string;
+  link_url: string | null;
   link_label: string;
 };
 

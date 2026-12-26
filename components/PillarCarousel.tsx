@@ -7,7 +7,6 @@ import Photo from "./Photo";
 
 export default function PillarCarousel({ programs, variant = "section" }: { programs: Program[]; variant?: "section" | "hero" }) {
   const [current, setCurrent] = useState(0);
-  const [manualPaused, setManualPaused] = useState(false);
   const [interactionPaused, setInteractionPaused] = useState(false);
   const [reduceMotion, setReduceMotion] = useState<boolean | null>(null);
   const [announcement, setAnnouncement] = useState("");
@@ -23,14 +22,14 @@ export default function PillarCarousel({ programs, variant = "section" }: { prog
   }, []);
 
   useEffect(() => {
-    if (manualPaused || interactionPaused || reduceMotion !== false) return;
+    if (interactionPaused || reduceMotion !== false) return;
 
     const timer = window.setInterval(() => {
       setCurrent((index) => (index + 1) % programs.length);
     }, 6500);
 
     return () => window.clearInterval(timer);
-  }, [interactionPaused, manualPaused, programs.length, reduceMotion]);
+  }, [interactionPaused, programs.length, reduceMotion]);
 
   const showSlide = (index: number) => {
     setCurrent(index);
@@ -122,15 +121,6 @@ export default function PillarCarousel({ programs, variant = "section" }: { prog
             />
           ))}
         </div>
-        <button
-          type="button"
-          className={variant === "hero" ? "home-hero-carousel-pause" : "home-pillar-pause"}
-          onClick={() => setManualPaused((paused) => !paused)}
-          disabled={reduceMotion !== false}
-          aria-label={manualPaused ? "Resume automatic pillar slides" : "Pause automatic pillar slides"}
-        >
-          {reduceMotion !== false ? "Auto-play off" : manualPaused ? "Play" : "Pause"}
-        </button>
       </div>
 
       <p className="sr-only" aria-live="polite">{announcement}</p>

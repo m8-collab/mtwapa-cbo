@@ -60,8 +60,6 @@ export default function FilmAndArtsUploader() {
 
       const files = (data.getAll("images") as File[]).filter((file) => file.size);
       if (!files.length) throw new Error("Choose one or more photos.");
-      if (!linkUrl) throw new Error("Enter a YouTube or social media link.");
-
       const failed: string[] = [];
       let savedCount = 0;
       for (const [index, file] of files.entries()) {
@@ -77,7 +75,7 @@ export default function FilmAndArtsUploader() {
             src: uploaded.secure_url,
             publicId: uploaded.public_id,
             caption: generatedCaption(file.name),
-            linkUrl,
+            linkUrl: linkUrl || null,
             linkLabel: linkLabel || "View content",
           });
           savedCount += 1;
@@ -108,7 +106,7 @@ export default function FilmAndArtsUploader() {
       {mode === "photos" ? (
         <>
           <div className="field"><label htmlFor="arts-images">Photos</label><input id="arts-images" name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required /></div>
-          <div className="field"><label htmlFor="arts-link">YouTube or social media link</label><input id="arts-link" name="linkUrl" type="url" placeholder="https://..." required /></div>
+          <div className="field"><label htmlFor="arts-link">YouTube or social media link (optional)</label><input id="arts-link" name="linkUrl" type="url" placeholder="https://..." /></div>
         </>
       ) : (
         <div className="field"><label htmlFor="arts-video">Video link</label><input id="arts-video" name="linkUrl" type="url" placeholder="https://youtube.com/..." required /></div>

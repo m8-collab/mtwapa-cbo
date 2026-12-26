@@ -21,7 +21,9 @@ export default async function AdminFilmAndArts() {
           {items.map((item) => (
             <article className="card" key={item.id}>
               <h3>{item.caption}</h3>
-              <p><a href={item.link_url} target="_blank" rel="noopener noreferrer">{item.link_label}</a></p>
+              {item.link_url && (
+                <p><a href={item.link_url} target="_blank" rel="noopener noreferrer">{item.link_label}</a></p>
+              )}
               <form action={deleteFilmAndArtsItem.bind(null, item.id)}>
                 <button className="btn ghost" type="submit">Delete</button>
               </form>

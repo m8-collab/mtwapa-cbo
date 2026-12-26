@@ -101,9 +101,11 @@ export default async function Program({ params }: Props) {
                       <div className="program-media-link-icon" aria-hidden="true">▶</div>
                     )}
                     <h3>{item.caption}</h3>
-                    <a className="more" href={item.link_url} target="_blank" rel="noopener noreferrer">
-                      {item.link_label} &rarr;
-                    </a>
+                    {item.link_url && (
+                      <a className="more" href={item.link_url} target="_blank" rel="noopener noreferrer">
+                        {item.link_label} &rarr;
+                      </a>
+                    )}
                   </article>
                 ))}
               </div>
