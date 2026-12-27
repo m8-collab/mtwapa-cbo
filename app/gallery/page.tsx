@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getGalleryPhotos, getGalleryVideos } from "@/lib/cms";
 import { juniorLeaguePhotos } from "@/lib/site";
 import PageHead from "@/components/PageHead";
@@ -32,15 +31,6 @@ export default async function Gallery() {
                 return cover ? { src: cover.src, alt: cover.alt } : undefined;
               }}
             />
-            <details className="sports-upload-guide">
-              <summary>How to upload sports photos and videos</summary>
-              <ol>
-                <li>Sign in with an authorized admin account and open <Link href="/admin/gallery">Manage gallery</Link>.</li>
-                <li>Select the photo or video and choose its sports album.</li>
-                <li>Add a caption and accessible description, then select Upload media.</li>
-              </ol>
-              <p>Images are stored in Cloudinary and videos in Supabase Storage.</p>
-            </details>
           </section>
 
           <section className="community-gallery" aria-labelledby="community-gallery-heading">
