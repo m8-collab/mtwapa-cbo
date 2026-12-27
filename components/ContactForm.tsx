@@ -26,13 +26,9 @@ export default function ContactForm() {
     if (Object.keys(errs).length || Date.now() - last.current < 10000) return;
     last.current = Date.now();
     const body = { name: v("name"), email: v("email"), subject: v("subject"), message: v("message") };
-    if (!site.formEndpoint) {
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(body.subject)}&body=${encodeURIComponent(`${body.message}\n\n${body.name} (${body.email})`)}`;
-      return;
-    }
     setStatus("sending");
     try {
-      const r = await fetch(site.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
       if (!r.ok) throw new Error("failed");
       form.reset();
       setStatus("sent");

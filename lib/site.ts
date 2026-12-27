@@ -14,7 +14,6 @@ export const site = {
   facebookUrl: "", // paste the Facebook page link to make it clickable
   leagueUrl: "https://mtwapapremierleague.com/",
   registerUrl: "", // paste a Google Form link for team/player registration
-  formEndpoint: "", // paste a Formspree or Web3Forms URL to enable the contact form
 };
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "") + (process.env.NEXT_PUBLIC_BASE_PATH || "");

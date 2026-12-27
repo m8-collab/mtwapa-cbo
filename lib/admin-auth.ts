@@ -7,10 +7,16 @@ export async function requireAdmin() {
 
   const { data: profile, error: profileError } = await supabase
     .from("admin_profiles")
-    .select("id")
+    .select("id,role")
     .eq("id", user.id)
     .maybeSingle();
   if (profileError || !profile) throw new Error("Forbidden");
 
-  return { supabase, user };
+  return { supabase, user, role: profile.role };
+}
+
+export async function requireSuperAdmin() {
+  const result = await requireAdmin();
+  if (result.role !== "super_admin") throw new Error("Forbidden");
+  return result;
 }
