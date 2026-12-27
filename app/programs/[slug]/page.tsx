@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { programs, editions, fields, sponsorship, site, waLink } from "@/lib/site";
+import { siteUrl, programs, editions, fields, sponsorship, site, waLink } from "@/lib/site";
 import { getFilmAndArtsItems, getProgramMedia } from "@/lib/cms";
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
@@ -15,7 +15,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = programs.find((x) => x.slug === slug);
-  return { title: p?.title ?? "Program", description: p?.short };
+  return { title: p ? `${p.title} in Mtwapa` : "Program", description: p ? `${p.short} ${site.name} serves Mtwapa and Kilifi County.` : undefined };
 }
 
 export default async function Program({ params }: Props) {
@@ -26,6 +26,7 @@ export default async function Program({ params }: Props) {
   const programMedia = await getProgramMedia(p.slug);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Service", name: p.title, description: p.short, areaServed: { "@type": "AdministrativeArea", name: "Mtwapa, Kilifi County, Kenya" }, provider: { "@type": "NGO", name: site.name, url: siteUrl } }) }} />
       <PageHead title={p.title} intro={p.short} />
       <section className="section">
         <div className="wrap two">

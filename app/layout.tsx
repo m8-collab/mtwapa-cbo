@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Public_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Analytics from "@/components/Analytics";
 import { site, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -13,6 +14,10 @@ export const metadata: Metadata = {
   title: { default: `${site.name}: youth empowerment and community development in Mtwapa`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: "./" },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
+    ...(process.env.NEXT_PUBLIC_BING_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } } : {}),
+  },
   openGraph: { type: "website", locale: "en_KE", url: siteUrl, siteName: site.name, title: site.name, description: site.description, images: [{ url: `${siteUrl}/images/og.jpg`, width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: site.name, description: site.description, images: [`${siteUrl}/images/og.jpg`] },
 };
@@ -37,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
